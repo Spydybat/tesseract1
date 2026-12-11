@@ -844,7 +844,7 @@ export function HeroSection({
             </div>
           ))}
 
-          {/* Central 210x210 Concentric Glowing Blue TESSARACT Hub */}
+          {/* Central 210x210 Concentric Glowing Blue TESRACT Hub */}
           <div className="pointer-events-none absolute left-[615px] top-[45px] z-20 size-[210px]">
             {/* Continuous pulse wave */}
             <div className="animate-hub-ripple border-[#00A3FF]/25 bg-[#00A3FF]/10 absolute inset-0 rounded-[56px] border" />
@@ -855,16 +855,16 @@ export function HeroSection({
             {/* Ambient emission glow boosted on dot dispatch */}
             <div
               ref={hubGlowRef}
-              className="shadow-[0_16px_42px_0_rgba(0,163,255,0.36)] absolute inset-[47px] rounded-2xl transition-opacity"
+              className="shadow-[0_16px_42px_0_rgba(0,163,255,0.36)] absolute inset-[47px] rounded-[30px] transition-opacity"
             />
-            {/* Clean white inner surface matching light theme with TESSARACT geometric hypercube */}
-            <div className="border-[#EAEAEB] bg-white absolute inset-[47px] flex items-center justify-center rounded-2xl border shadow-[0_12px_30px_rgba(0,85,170,0.18)]">
+            {/* Clean white inner surface matching light theme with TESRACT geometric hypercube */}
+            <div className="border-[#EAEAEB] bg-white absolute inset-[47px] flex items-center justify-center rounded-[30px] border shadow-[0_12px_30px_rgba(0,85,170,0.18)]">
               <img
-                src="/landing/tesseract-icon.svg"
-                alt="TESSARACT Hub"
-                width={68}
-                height={68}
-                className="size-[68px]"
+                src="/landing/tesract-logo.png"
+                alt="TESRACT Hub"
+                width={92}
+                height={92}
+                className="size-[92px] rounded-[18px]"
               />
             </div>
           </div>
@@ -937,13 +937,13 @@ export function HeroSection({
         <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 flex size-[116px] -translate-x-1/2 -translate-y-1/2 items-center justify-center">
           <div className="animate-hub-ripple border-[#00A3FF]/25 bg-[#00A3FF]/10 absolute inset-0 rounded-[32px] border" />
           <div className="border-[#00A3FF]/20 bg-[#00A3FF]/8 absolute inset-[10px] rounded-[26px] border" />
-          <div className="border-[#EAEAEB] relative flex size-[72px] items-center justify-center rounded-2xl border bg-white shadow-[0_12px_28px_rgba(0,163,255,0.28)]">
+          <div className="border-[#EAEAEB] relative flex size-[72px] items-center justify-center rounded-[20px] border bg-white shadow-[0_12px_28px_rgba(0,163,255,0.28)]">
             <img
-              src="/landing/tesseract-icon.svg"
-              alt="TESSARACT Hub"
-              width={44}
-              height={44}
-              className="size-11"
+              src="/landing/tesract-logo.png"
+              alt="TESRACT Hub"
+              width={58}
+              height={58}
+              className="size-[58px] rounded-[13px]"
             />
           </div>
         </div>

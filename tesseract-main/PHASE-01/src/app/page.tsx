@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { LandingNav } from "@/components/landing/LandingNav";
 import { HeroSection } from "@/components/landing/HeroSection";
-import { LogoMarquee } from "@/components/landing/LogoMarquee";
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
 import { AntiFraudSection } from "@/components/landing/AntiFraudSection";
 import { DashboardPreview } from "@/components/landing/DashboardPreview";
@@ -21,7 +20,6 @@ export default function HomePage() {
 
       <main className="md:gap-5xl flex flex-col">
         <HeroSection onOpenModal={setModal} />
-        <LogoMarquee />
         <HowItWorksSection onOpenModal={setModal} />
         <AntiFraudSection />
         <DashboardPreview onOpenModal={setModal} />

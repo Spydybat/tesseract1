@@ -12,7 +12,7 @@ import {
   Radio,
   X,
 } from "lucide-react";
-import { TesseractWordmark } from "./TesseractLogo";
+import { TesractWordmark } from "./TesractLogo";
 import type { ActiveModalType } from "./LandingModals";
 
 const INDUSTRIES = [
@@ -93,7 +93,7 @@ export function LandingNav({ onOpenModal }: LandingNavProps) {
     onOpenModal({
       type: "notice",
       badge: "Industry Vertical",
-      title: `TESSARACT for ${label}`,
+      title: `TESRACT for ${label}`,
       message: `${desc}. Dedicated industry sub-pages are outside the Phase 1 Public View scope (Phase 1 covers /, Phase 2 covers /discover).`,
     });
   };
@@ -125,10 +125,10 @@ export function LandingNav({ onOpenModal }: LandingNavProps) {
           <div className="md:gap-lg lg:gap-3xl flex items-center">
             <a
               href="#top"
-              aria-label="TESSARACT, home"
+              aria-label="TESRACT, home"
               className="flex shrink-0 items-center rounded-xs focus-visible:outline-2 focus-visible:outline-[#00A3FF] focus-visible:outline-offset-4"
             >
-              <TesseractWordmark />
+              <TesractWordmark />
             </a>
 
             <nav aria-label="Primary">
@@ -222,10 +222,10 @@ export function LandingNav({ onOpenModal }: LandingNavProps) {
         <div className="bg-interface-surface-default/80 border-interface-outline-default shadow-[0_2px_15px_0_var(--color-elevation-level-2-color)] gap-md py-md pl-lg pr-md mx-auto flex w-full items-center justify-between rounded-md border backdrop-blur-md md:hidden">
           <a
             href="#top"
-            aria-label="TESSARACT, home"
+            aria-label="TESRACT, home"
             className="flex shrink-0 items-center"
           >
-            <TesseractWordmark />
+            <TesractWordmark />
           </a>
 
           <button
@@ -255,10 +255,10 @@ export function LandingNav({ onOpenModal }: LandingNavProps) {
               <a
                 href="#top"
                 onClick={() => setMobileMenuOpen(false)}
-                aria-label="TESSARACT, home"
+                aria-label="TESRACT, home"
                 className="flex items-center"
               >
-                <TesseractWordmark />
+                <TesractWordmark />
               </a>
               <button
                 type="button"

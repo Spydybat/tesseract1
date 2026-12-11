@@ -13,7 +13,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { TesseractWordmark } from "./TesseractLogo";
+import { TesractWordmark } from "./TesractLogo";
 
 interface CountryOption {
   code: string;
@@ -133,7 +133,7 @@ function LeftBrandPanel() {
       <div className="px-6 pt-6 pb-5 md:px-7 md:pt-8 md:pb-0 lg:px-10 lg:pt-12 lg:pb-0 flex h-full flex-col">
         <div>
           <div className="origin-top-left md:scale-[1.15] lg:scale-[1.375]">
-            <TesseractWordmark />
+            <TesractWordmark />
           </div>
 
           <h2 className="text-[#0E0E11] mt-6 md:mt-8 lg:mt-10 font-bold text-[28px] leading-[1.12] tracking-[-0.035em] lg:text-[44px] lg:leading-[48px]">
@@ -143,7 +143,7 @@ function LeftBrandPanel() {
           </h2>
 
           <p className="text-[#4D5562] mt-3 md:mt-4 lg:mt-5 max-w-[392px] text-[14px] leading-[1.55] md:text-[15px] lg:text-[16px] lg:leading-[24px]">
-            A member of our team will walk you through how TESSARACT works and help you plan a campaign around your release, product or brand.
+            A member of our team will walk you through how TESRACT works and help you plan a campaign around your release, product or brand.
           </p>
         </div>
 
@@ -153,7 +153,7 @@ function LeftBrandPanel() {
           className="pointer-events-none relative mt-6 hidden min-h-[265px] flex-1 md:block lg:mt-auto lg:h-[330px] lg:flex-none"
         >
           <div className="md:origin-bottom-left md:scale-[0.72] lg:scale-100 absolute inset-x-0 bottom-0 h-[330px]">
-            {/* Ambient TESSARACT blue glows */}
+            {/* Ambient TESRACT blue glows */}
             <AmbientGlow
               width={420}
               height={300}
@@ -240,7 +240,7 @@ function LeftBrandPanel() {
               </span>
               <div className="bg-white border-[#EAEAEB] flex flex-col gap-1 rounded-t-2xl rounded-br-2xl rounded-bl-[8px] border px-3 pt-2 pb-3 shadow-[0_10px_28px_0_rgba(7,9,13,0.12)]">
                 <span className="text-[#0055AA] text-[11px] font-semibold leading-[1.3]">
-                  TESSARACT campaign team
+                  TESRACT campaign team
                 </span>
                 <span className="text-[#0E0E11] w-[227px] text-[13px] leading-[18px]">
                   Tell us about your release: markets, timing, budget. We&rsquo;ll map out the campaign with you.
@@ -557,7 +557,7 @@ export function BookCallModal({
       >
         {/* Mobile Top Close Bar */}
         <div className="border-[#EAEAEB] flex shrink-0 items-center justify-between border-b bg-white px-4 py-2 md:hidden">
-          <TesseractWordmark />
+          <TesractWordmark />
           <button
             type="button"
             onClick={triggerClose}

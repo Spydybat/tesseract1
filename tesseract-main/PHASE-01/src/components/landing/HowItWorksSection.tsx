@@ -309,16 +309,8 @@ function CampaignFormVisual({
         <div className="bg-interface-surface-default border-interface-outline-default border-[1px] shadow-[0_12px_28px_rgba(7,9,13,0.12)] rounded-[20px] gap-ml px-lg py-ml flex flex-col">
           <div className="gap-ml flex items-start">
             <div className="gap-md flex flex-1 items-center">
-              <img
-                src="/landing/how-it-works-sony.png"
-                alt="Sony Music"
-                width={48}
-                height={48}
-                className="size-12 rounded-[12px] object-cover"
-              />
               <div className="flex flex-col">
-                <span className="text-text-default text-copy-body-sm-strong">Sony Music</span>
-                <span className="text-text-subtle text-copy-caption">New campaign</span>
+                <span className="text-text-default text-copy-body-sm-strong">New campaign</span>
               </div>
             </div>
             <div className="gap-sm text-text-default flex items-center pt-0.5">
@@ -393,7 +385,7 @@ function CampaignFormVisual({
 
 /**
  * Visual 2: Horizontal 9-reel carousel with centered scale-up, live MP4 video
- * playback, and floating views chip with TESSARACT blue spark burst.
+ * playback, and floating views chip with TESRACT blue spark burst.
  */
 function CreatorsReelVisual() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -629,7 +621,7 @@ function CreatorsReelVisual() {
 
 /**
  * Visual 3: Performance results card with animated KPI counters,
- * badge pop-in, and smooth SVG line/area chart draw in TESSARACT blue.
+ * badge pop-in, and smooth SVG line/area chart draw in TESRACT blue.
  */
 function ResultsVisual() {
   const rootRef = useRef<HTMLDivElement>(null);
