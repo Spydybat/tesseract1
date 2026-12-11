@@ -29,7 +29,7 @@ TESSARACT/
 
 | Phase | Scope | Status | Tag / Reference |
 | :--- | :--- | :--- | :--- |
-| **PHASE-01** | Public View (Landing page, interactive showcases, Book a Call modal) | **APPROVED / LOCKED** | `public-view-v1.0.0` (`release/public-view-v1`) |
+| **PHASE-01** | Public View (Landing page, interactive showcases, Book a Call modal) | **APPROVED / LOCKED** | `public-website-v1-locked` |
 | **PHASE-02** | Brand Dashboard | **NOT STARTED** | Awaiting explicit owner authorization |
 
 ## Running Phase 01 (Public View)

@@ -7,14 +7,14 @@ import type { ActiveModalType } from "./LandingModals";
 
 const BRAND_FAQS = [
   {
-    question: "How is TESSARACT different from influencer marketing or hiring an agency?",
+    question: "How is TESRACT different from influencer marketing or hiring an agency?",
     answer:
-      "With influencer marketing you pay fixed fees per creator or per month before you know how the content will perform. With TESSARACT, you set a budget and a rate per million views, and only pay for verified views on content that follows your brief.",
+      "With influencer marketing you pay fixed fees per creator or per month before you know how the content will perform. With TESRACT, you set a budget and a rate per million views, and only pay for verified views on content that follows your brief.",
   },
   {
-    question: "What does TESSARACT cost?",
+    question: "What does TESRACT cost?",
     answer:
-      "You choose your CPM and total budget, and creators are paid from that budget based on the views they generate. TESSARACT charges a 20% fee, which covers the platform, verification, moderation and payouts.",
+      "You choose your CPM and total budget, and creators are paid from that budget based on the views they generate. TESRACT charges a 20% fee, which covers the platform, verification, moderation and payouts.",
   },
   {
     question: "How do you prevent bots and fake views?",
@@ -34,12 +34,12 @@ const BRAND_FAQS = [
   {
     question: "How do I pay for a campaign?",
     answer:
-      "You can fund your TESSARACT balance by card, bank transfer or crypto. All payments are in USD, and invoices are available for every deposit.",
+      "You can fund your TESRACT balance by card, bank transfer or crypto. All payments are in USD, and invoices are available for every deposit.",
   },
   {
     question: "What happens to budget that isn't spent?",
     answer:
-      "When a campaign ends, any unspent budget returns to your TESSARACT balance. You can use it on another campaign or request a refund at any time.",
+      "When a campaign ends, any unspent budget returns to your TESRACT balance. You can use it on another campaign or request a refund at any time.",
   },
   {
     question: "Can I track streams and sound usage from my campaign?",
@@ -52,7 +52,7 @@ const BRAND_FAQS = [
       "Yes, on TikTok. Any post submitted to your campaign can be boosted as a Spark Ad. Instead of chasing creators for ad codes, you request the code in your dashboard, and they approve it in one click.",
   },
   {
-    question: "I run an agency. Can I manage my clients' campaigns on TESSARACT?",
+    question: "I run an agency. Can I manage my clients' campaigns on TESRACT?",
     answer:
       "Yes. You can run campaigns for multiple clients from one account and have access to agency-exclusive tools. Contact us and we'll set up your agency account.",
   },
@@ -60,7 +60,7 @@ const BRAND_FAQS = [
 
 const CREATOR_FAQS = [
   {
-    question: "How does TESSARACT work?",
+    question: "How does TESRACT work?",
     answer:
       "Brands launch campaigns, you create and post content that fits the brief and get paid based on the views you achieve.",
   },
@@ -95,7 +95,7 @@ const CREATOR_FAQS = [
       "Every campaign lists a minimum view count. Each video has to reach that number on its own to be eligible for a payout; views across different videos don't add up.",
   },
   {
-    question: "What is TESSARACT's fee?",
+    question: "What is TESRACT's fee?",
     answer: "A flat 5% withdrawal fee. No other hidden fees or charges.",
   },
 ];

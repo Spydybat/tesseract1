@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { ScrollReveal } from "./MotionPrimitives";
 import { InstagramIcon, SpotifyIcon, TikTokIcon, XSocialIcon, YouTubeIcon } from "./SocialIcons";
-import { TesseractIcon, TesseractWordmark } from "./TesseractLogo";
+import { TesractIcon, TesractWordmark } from "./TesractLogo";
 import type { ActiveModalType } from "./LandingModals";
 
 type DashboardTab = "launch" | "track" | "verify";
@@ -103,7 +103,7 @@ const CAMPAIGNS: CampaignEntry[] = [
     status: "live",
   },
   {
-    name: "TESSARACT [UGC]",
+    name: "TESRACT [UGC]",
     isBrandLogo: true,
     platforms: ["tiktok", "instagram"],
     date: "10 Sep 2026",
@@ -374,7 +374,7 @@ function CampaignThumb({
       <span
         className={`bg-[#003E80] flex shrink-0 items-center justify-center rounded-sm ${sizeClass}`}
       >
-        <TesseractIcon className="size-8" />
+        <TesractIcon className="size-9" />
       </span>
     );
   }
@@ -1049,7 +1049,7 @@ export function DashboardPreview({
                     >
                       <div className="flex flex-col gap-5">
                         <div className="px-2 pt-1">
-                          <TesseractWordmark />
+                          <TesractWordmark />
                         </div>
 
                         <div className="bg-interface-surface-default border-interface-outline-default flex w-full select-none items-center justify-between gap-2.5 rounded-sm border px-3 py-2 text-left">
@@ -1613,7 +1613,7 @@ export function DashboardPreview({
             <div className="md:hidden" {...pauseHandlers}>
               <div className="bg-interface-surface-default border-interface-outline-default pt-lg px-lg pb-xl gap-lg flex flex-col rounded-xl border shadow-[0_16px_40px_rgba(7,9,13,0.12)]">
                 <div className="gap-md flex items-center justify-between">
-                  <TesseractWordmark />
+                  <TesractWordmark />
                   <span className="bg-interface-surface-canvas border-interface-outline-default gap-sm py-s pl-s pr-md rounded-xs flex items-center border">
                     <span className="bg-gradient-to-br from-[#00A3FF] to-[#0055AA] flex size-5 items-center justify-center rounded-[4px] text-[10px] font-bold text-white">
                       H

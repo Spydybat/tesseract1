@@ -39,7 +39,7 @@ Per ADR-001 (`docs/decisions/adr-001-public-view-lock-boundary.md`), migrating `
 - `public/landing/hero-videos/` (videos & poster stills)
 - `public/landing/campaigns/` (campaign thumbnails)
 - `public/landing/anti-fraud/` and `public/landing/anti-fraud/trust/` (creator avatars, platform icons, trust thumbnails & SVGs)
-- `public/landing/*.svg`, `*.png` (brand logos, Sony card, platforms, stat badge, wordmark)
+- `public/landing/*.svg`, `*.png` (platforms, stat badge, wordmark)
 
 ## Isolation Rules for Future Phases
 1. **No direct edits** inside `src/app/`, `src/components/landing/`, or `public/landing/` during Phases 02–09 without owner approval and documented impact assessment.

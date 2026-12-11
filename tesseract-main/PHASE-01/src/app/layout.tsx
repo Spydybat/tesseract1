@@ -22,7 +22,7 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TESSARACT | Clipping Campaign Platform",
+  title: "TESRACT | Clipping Campaign Platform",
   description:
     "Launch clipping, music and UGC campaigns. Track every post. Only pay for verified views. All in one place.",
 };
