@@ -1,0 +1,13 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="8" width="48" height="48" rx="12" fill="url(#tess_grad)" />
+  <rect x="17" y="17" width="30" height="30" rx="4" stroke="#FFFFFF" stroke-width="2.5" />
+  <rect x="24" y="24" width="16" height="16" rx="2.5" stroke="#FFFFFF" stroke-width="2.2" />
+  <path d="M17 17L24 24M47 17L40 24M17 47L24 40M47 47L40 40" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+  <defs>
+    <linearGradient id="tess_grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00A3FF" />
+      <stop offset="0.55" stop-color="#0055AA" />
+      <stop offset="1" stop-color="#003E80" />
+    </linearGradient>
+  </defs>
+</svg>
