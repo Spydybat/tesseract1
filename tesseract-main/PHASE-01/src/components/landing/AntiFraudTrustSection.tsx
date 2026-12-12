@@ -542,7 +542,7 @@ function TrackRecordVisual({ layout }: { layout: LayoutPositions }) {
                 data-part="score-fill"
                 data-score={post.score}
                 className={`block h-full rounded-[3px] ${
-                  post.score < 90 ? "bg-[#F59E0B]" : "bg-[#10B981]"
+                  post.score < 90 ? "bg-[#967141]" : "bg-[#10B981]"
                 }`}
                 style={{ width: `${post.score}%` }}
               />
@@ -571,7 +571,7 @@ function TrackRecordVisual({ layout }: { layout: LayoutPositions }) {
               key={`${clipId}-${idx}`}
               data-part="record-thumb"
               className={`relative h-[62px] w-[35px] overflow-hidden rounded-[6px] ${
-                idx === 6 ? "border-[#F59E0B] border-2" : ""
+                idx === 6 ? "border-[#967141] border-2" : ""
               }`}
             >
               <img
