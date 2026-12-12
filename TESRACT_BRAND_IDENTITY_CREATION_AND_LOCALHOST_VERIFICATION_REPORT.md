@@ -7,6 +7,8 @@
 **Preview under test:** `http://localhost:3000` — unchanged, still serving the original website
 **Verification method:** real Chromium (headless shell) at 3 viewports, computed-style extraction, DOM inspection, screenshot capture
 
+> **AMENDMENT (post-deletion):** the outdated `TESSARACT_COMPLETE_BRAND_IDENTITY.md` **was present** when this report was first written at `a5b7196`, and has **since been DELETED** in commit **`291c506`**. Current branch state: old document **DELETED**, `TESRACT_APPROVED_BRAND_IDENTITY.md` **PRESENT**, this report **PRESENT**. See §A.1 and §G.
+
 ---
 
 ## A. NEW MD FILE CREATION STATUS
@@ -17,9 +19,23 @@
 | Location | repository root |
 | Contains | Brand decisions, logo hashes, colour system, typography (with font blockers), design system, page structure, verification evidence, binding rules, blockers |
 | Basis | Real source files + real rendered browser output — **no invented values** |
-| Old document | `TESSARACT_COMPLETE_BRAND_IDENTITY.md` — **preserved, not deleted** (per instruction) |
+| Old document | `TESSARACT_COMPLETE_BRAND_IDENTITY.md` — **DELETED** from branch `arena/b78b5e21-tesseract1` (commit `291c506`). It **was present** when this report was originally written; see §A.1. |
 
 **Status: ✅ CREATED**
+
+### A.1 Current repository status — AMENDED AFTER ORIGINAL CREATION
+
+This report was originally written at commit `a5b7196`, at which point the outdated document still existed. It was subsequently removed in commit **`291c506`** — `docs: remove outdated TESSARACT brand identity document`.
+
+**Current state of branch `arena/b78b5e21-tesseract1`:**
+
+| Document | Status |
+|---|---|
+| `TESSARACT_COMPLETE_BRAND_IDENTITY.md` (outdated) | 🔴 **DELETED** — no longer on the branch (GitHub contents API returns 404). Still recoverable from Git history at `d5b7752`. |
+| `TESRACT_APPROVED_BRAND_IDENTITY.md` (approved) | ✅ **PRESENT** — 19,531 B, SHA-256 `1d545ff70bb29af597e7e4565463b13d2bde6b6485fe1f5a3fff8b050edeb6bc` |
+| `TESRACT_BRAND_IDENTITY_CREATION_AND_LOCALHOST_VERIFICATION_REPORT.md` (this report) | ✅ **PRESENT** — this file |
+
+> **Historical note preserved:** the outdated `TESSARACT_COMPLETE_BRAND_IDENTITY.md` **was present** at the time of the original inspection and was deliberately retained during that task. Its subsequent deletion does not invalidate any finding in this report — every value was measured from the live application and its source files, not from the old document.
 
 ---
 
@@ -36,7 +52,7 @@
 | `tesseract-main/PHASE-01/src/components/landing/HeroSection.tsx` | Hero, hub, logo placement |
 | `tesseract-main/PHASE-01/src/components/landing/Footer.tsx` | Footer branding |
 | `tesseract-main/PHASE-01/src/components/landing/AntiFraudTrustSection.tsx` | Amber colour audit |
-| `TESSARACT_COMPLETE_BRAND_IDENTITY.md` | Prior documentation |
+| `TESSARACT_COMPLETE_BRAND_IDENTITY.md` | Prior documentation — *read during the original inspection; since deleted in `291c506`* |
 | All 14 landing components + 84 public assets | Full inventory |
 
 ### Logo assets hashed
@@ -164,11 +180,29 @@
 
 ## G. EXACT FILES MODIFIED
 
+**At the time of original creation (commit `a5b7196`):**
+
 | File | Action |
 |---|---|
 | `TESRACT_APPROVED_BRAND_IDENTITY.md` | **Added** (new document) |
 | `TESRACT_BRAND_IDENTITY_CREATION_AND_LOCALHOST_VERIFICATION_REPORT.md` | **Added** (this report) |
-| `TESSERACT_COMPLETE_BRAND_IDENTITY.md` … *(sic: `TESSARACT_...`)* | **Unchanged / preserved** |
+| `TESSARACT_COMPLETE_BRAND_IDENTITY.md` | **Unchanged / preserved** — retained during this task |
+
+**Subsequent change (commit `291c506`):**
+
+| File | Action |
+|---|---|
+| `TESSARACT_COMPLETE_BRAND_IDENTITY.md` | **DELETED** — `delete mode 100644`, 1,445 deletions |
+| `TESRACT_APPROVED_BRAND_IDENTITY.md` | Unchanged (not in that commit) |
+| `TESRACT_BRAND_IDENTITY_CREATION_AND_LOCALHOST_VERIFICATION_REPORT.md` | Unchanged (not in that commit) |
+
+**Current repository state on branch `arena/b78b5e21-tesseract1`:**
+
+| Document | Status |
+|---|---|
+| `TESSARACT_COMPLETE_BRAND_IDENTITY.md` (outdated) | 🔴 **DELETED** |
+| `TESRACT_APPROVED_BRAND_IDENTITY.md` (approved) | ✅ **PRESENT** |
+| `TESRACT_BRAND_IDENTITY_CREATION_AND_LOCALHOST_VERIFICATION_REPORT.md` (this report) | ✅ **PRESENT** |
 
 **Website source code: NOT modified.** No changes under `tesseract-main/` — zero diff. No logo, font, colour, asset or config touched. No routes added or removed.
 
