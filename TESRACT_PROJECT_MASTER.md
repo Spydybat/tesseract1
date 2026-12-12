@@ -1,664 +1,1143 @@
-# TESRACT — MASTER PROJECT DOCUMENTATION
+# TESRACT — MASTER PROJECT DOCUMENTATION & VISUAL BRAND GUIDELINES
 
 **Document:** `TESRACT_PROJECT_MASTER.md`
-**Status:** Authoritative, single-source project documentation
-**Generated:** 2026-12-12
+**Status:** Authoritative single-source reference — replaces all previous Markdown documentation
 **Branch:** `arena/b78b5e21-tesseract1`
-**Commit at time of writing:** `58e5f0f` — *feat(brand): complete TESRACT favicon and social metadata*
-**Method:** Live browser inspection (Chromium, 3 viewports) + direct source, asset and Git inspection
+**Verified against commit:** `58e5f0f` — *feat(brand): complete TESRACT favicon and social metadata*
+**Method:** Live Chromium inspection at 3 viewports + direct source, asset, hash and Git inspection
+**Generated:** 2026-12-12
 
-> **Verification standard used in this document**
+> ### How to read this document
 >
-> Every statement below was checked against the running application at `http://localhost:3000` **and** the source in `tesseract-main/PHASE-01/`. Claims are classified explicitly:
+> Every claim carries an explicit evidence marker. Nothing here is assumed.
 >
 > | Marker | Meaning |
 > |---|---|
-> | ✅ **Verified** | Observed working in the live browser and confirmed in source |
-> | 🟡 **Partial** | Exists and works, but with a documented limitation or unverified edge |
-> | 🔴 **Not implemented** | Does not exist; described as pending |
-> | ⚠️ **Known issue** | Works as built, but is a defect, gap or scope limitation worth recording |
+> | ✅ **Verified** | Observed in the live browser **and** confirmed in source |
+> | 🟡 **Partial** | Works, but with a documented limitation |
+> | 🔴 **Not implemented** | Does not exist |
+> | ⚠️ **Defect / issue** | Works as built, but is wrong or limited |
+> | 📐 **Proposed** | A recommendation — **not** an approved brand rule |
 >
-> This document supersedes all previously existing Markdown documentation in this repository, which was removed in the same commit. It contains no invented values. Where something could not be confirmed, that is stated rather than assumed.
+> **Brand decisions are separated into three tiers (§3.1):** approved decisions, currently implemented styles, and proposals needing sign-off. A proposal is never presented as an approved rule.
+>
+> All image paths are repository-relative so they render on GitHub.
 
 ---
 
 ## TABLE OF CONTENTS
 
-1. [Executive Summary](#1-executive-summary)
-2. [Repository Structure](#2-repository-structure)
-3. [Technology Stack](#3-technology-stack)
-4. [Routes and Pages](#4-routes-and-pages)
-5. [Page Anatomy — Section by Section](#5-page-anatomy--section-by-section)
-6. [Interactive Features — Verification Matrix](#6-interactive-features--verification-matrix)
-7. [Navigation and Site-Wide Link Behaviour](#7-navigation-and-site-wide-link-behaviour)
-8. [Visual Design System](#8-visual-design-system)
-9. [Typography](#9-typography)
-10. [Media and Assets](#10-media-and-assets)
-11. [Animation and Motion](#11-animation-and-motion)
-12. [Accessibility](#12-accessibility)
-13. [Metadata, Icons and Social Cards](#13-metadata-icons-and-social-cards)
-14. [Responsive Behaviour](#14-responsive-behaviour)
-15. [Build, Lint and Quality Gates](#15-build-lint-and-quality-gates)
-16. [Git History and Release State](#16-git-history-and-release-state)
-17. [Implementation Status Register](#17-implementation-status-register)
-18. [Known Issues and Pending Work](#18-known-issues-and-pending-work)
-19. [Running the Project](#19-running-the-project)
+**Part I — Brand**
+1. [Brand Identity — Quick Reference](#1-brand-identity--quick-reference)
+2. [Logo System — Visual Reference](#2-logo-system--visual-reference)
+3. [Logo Usage Rules](#3-logo-usage-rules)
+4. [Colour System](#4-colour-system)
+5. [Typography](#5-typography)
+
+**Part II — Design System**
+6. [Spacing System](#6-spacing-system)
+7. [Radius System](#7-radius-system)
+8. [Borders, Shadows and Effects](#8-borders-shadows-and-effects)
+9. [Components](#9-components)
+10. [Iconography](#10-iconography)
+11. [Image and Video Treatment](#11-image-and-video-treatment)
+12. [Animation and Motion](#12-animation-and-motion)
+13. [Brand Voice and Content Tone](#13-brand-voice-and-content-tone)
+14. [Brand Usage — Correct and Incorrect](#14-brand-usage--correct-and-incorrect)
+
+**Part III — Project**
+15. [Executive Summary](#15-executive-summary)
+16. [Repository Structure](#16-repository-structure)
+17. [Technology Stack](#17-technology-stack)
+18. [Routes and Page Structure](#18-routes-and-page-structure)
+19. [Components and Responsibilities](#19-components-and-responsibilities)
+20. [Interaction Matrix](#20-interaction-matrix)
+21. [Responsive Behaviour](#21-responsive-behaviour)
+22. [Accessibility](#22-accessibility)
+23. [SEO and Social Metadata](#23-seo-and-social-metadata)
+24. [Build and QA Results](#24-build-and-qa-results)
+25. [Git History and Release State](#25-git-history-and-release-state)
+26. [Implementation Status Register](#26-implementation-status-register)
+27. [Known Issues and Pending Work](#27-known-issues-and-pending-work)
+28. [Development and Verification Commands](#28-development-and-verification-commands)
+
+---
+---
+
+# PART I — BRAND
+
+## 1. BRAND IDENTITY — QUICK REFERENCE
+
+### 1.1 Official name and spelling
+
+| Property | Value | Evidence |
+|---|---|---|
+| **Brand name** | **TESRACT** | ✅ 16 rendered occurrences (desktop/tablet), 15 (mobile) |
+| **Required casing** | Always **ALL CAPS**, always 7 letters | ✅ Source convention |
+| Spelling errors present in UI | **0** | ✅ Zero `TESSARACT`, zero `Tesract` in rendered text |
+| Page title | `TESRACT \| Clipping Campaign Platform` | ✅ `<title>` |
+| `applicationName` | `TESRACT` | ✅ `layout.tsx` |
+| Copyright line | `© 2026 TESRACT. All rights reserved.` | ✅ `Footer.tsx` |
+| Description | *“Launch clipping, music and UGC campaigns. Track every post. Only pay for verified views. All in one place.”* | ✅ `layout.tsx` + meta |
+
+⚠️ **Path names are not brand marks.** The repository is `tesseract1` and the container folder is `tesseract-main`. Both are historical filesystem names. The rendered brand is **TESRACT** and must never be written `TESSARACT` in anything user-facing.
+
+### 1.2 The three-tier status model
+
+This is the most important table in the document. It separates what is **approved**, what is **built**, and what is merely **proposed** — three different things that are easy to conflate.
+
+| # | Item | Tier |
+|---|---|---|
+| 1 | Brand name `TESRACT`, always uppercase | ✅ **Approved** |
+| 2 | Logo artwork preserved unmodified, always 1:1 | ✅ **Approved** |
+| 3 | Primary accent `#00A3FF` | ✅ **Approved** |
+| 4 | Secondary blue `#0055AA` | ✅ **Approved** |
+| 5 | Navy `#003E80` | ✅ **Approved** |
+| 6 | Prohibited: orange, coral, pink, peach, magenta, gold | ✅ **Approved** |
+| 7 | **Mona Sans** as primary typeface | ✅ **Approved** — 🔴 **not available, not implemented** |
+| 8 | **Asen Pro** as secondary typeface | ✅ **Approved** — 🔴 **not available, not implemented** |
+| 9 | Geist as interim working font | ✅ **Approved interim** |
+| 10 | Light-theme-only presentation | 🟡 **Implemented** — not an owner decision |
+| 11 | `#967141` muted bronze for below-threshold scores | 🟡 **Implemented** — substituted for prohibited amber |
+| 12 | Nav lockup: 38px icon, 8px radius, 20px/800 wordmark, 10px gap | 🟡 **Implemented** |
+| 13 | Spacing scale, radius overrides, shadow values | 🟡 **Implemented** |
+| 14 | Minimum logo sizes | 📐 **Proposed** |
+| 15 | Clear-space rule | 📐 **Proposed** |
+| 16 | Logo usage on dark backgrounds | 📐 **Proposed** |
+| 17 | Typographic scale for future phases | 📐 **Proposed** |
 
 ---
 
-## 1. EXECUTIVE SUMMARY
+## 2. LOGO SYSTEM — VISUAL REFERENCE
 
-TESRACT is a **clipping-campaign platform** marketing site. The product thesis, stated on the page itself: brands launch clipping campaigns, thousands of creators post clips, every view is independently verified, and the brand pays only for **verified** views.
+### 2.1 The primary mark — “Glowing Glass Diamond”
 
-What exists today is **a single-page public marketing site** with a working contact/booking modal and interactive product mockups. It is a **presentation layer only** — there is no backend, no authentication, no database, no payment processing, and no campaign-creation flow. Every product visual on the page is a **simulated mockup**.
+The TESRACT logo is a **white rounded-line diamond outline** enclosing a **triangular fold**, sitting on a **blue-to-indigo gradient squircle**. It reads as a folded sheet or a play-triangle viewed through a cut gem — a clipping frame. It is rendered entirely from the original supplied artwork; **it has never been redrawn, traced, recoloured or regenerated.**
 
-**Labelling of mockups is partial and should not be overstated.** The dashboard mockup carries a visible `Demo preview mode` label in its sidebar and a “No demo campaigns match your current filter” empty state; the booking modal carries an unambiguous “Demo Preview · Calendar Coming Soon” banner. The **hero reel cards do not** visibly carry a demo label — their metrics (`870K views`, `$450 earned`, `1.2M views`, `540K views`) exist only as internal `demoMetric` props, so a visitor sees them as unqualified figures. The reviews section is prefixed “Reference creator feedback showcase…”. Any presentation of the page's numbers as real TESRACT results would be wrong.
-
-| Dimension | State |
+| Property | Value |
 |---|---|
-| Pages | **1** — `/` only, plus a generated `/_not-found` |
-| Backend / API | 🔴 **None.** Fully client-side static export |
-| Authentication | 🔴 **None** |
-| Data persistence | 🔴 **None.** Browser `sessionStorage` only, for one modal draft |
-| Form submission | 🔴 **None.** The booking modal is an explicitly labelled demo |
-| Real navigation | 🔴 **None.** One in-page anchor (`#top`); every other link opens a modal |
-| Responsive | ✅ Verified at 1440 / 768 / 390, no horizontal overflow |
-| Console errors | ✅ 0 across all three viewports |
-| Broken images / failed requests | ✅ 0 of 117 images; 0 failed requests |
-| Motion | ✅ 13 keyframe animations; `prefers-reduced-motion` largely honoured |
-| Brand fonts | 🟡 Geist in use; the two approved fonts are **not** present |
+| Internal artwork | White rounded diamond stroke (~92% of canvas width) + triangular fold + glass highlight on the left facet |
+| Plate | Blue→indigo→violet multi-point gradient (measured samples below) |
+| Stroke colour | Near-white, sampled `#F4F4FD` — a very slightly cool white, not pure `#FFFFFF` |
+| Corner radius (baked) | **19.2%** of edge (measured 394 px at 2048 px) |
 
-**The honest one-line summary:** a polished, fully responsive, static marketing page whose every call-to-action resolves to a modal — because the product it advertises does not yet exist.
+**Measured gradient samples** (5×5 grid, `tesract-icon-square.png`):
+
+| Position | Sample | Position | Sample |
+|---|---|---|---|
+| Top-left | `#3573FC` | Top-right | `#16099F` |
+| Bottom-left | `#201FC3` | Bottom-right | `#3316D9` |
+| Centre | `#1C21C1` | Mean saturated | `#2629C9` |
+
+Saturated artwork range: **R 10–144, G 0–139, B 146–255** — a distinctly **indigo/violet** field, deeper and more purple than the `#0055AA` brand token.
+
+> ⚠️ **Important accuracy note.** The logo's internal gradient is **not** built from the three brand blue tokens. It is an independent indigo/violet gradient (`#2629C9` mean). The brand blues govern the **website UI**; the logo artwork carries its own palette. Do **not** claim the logo is “made from `#00A3FF`/`#0055AA`/`#003E80`” — it is not, and the artwork must not be altered to make it so.
 
 ---
 
-## 2. REPOSITORY STRUCTURE
+### 2.2 Primary logo — full-bleed, square corners
 
+![TESRACT primary logo — full-bleed artwork with square corners](tesseract-main/PHASE-01/public/landing/tesract-logo.png)
+
+| Attribute | Value |
+|---|---|
+| **Filename** | `tesract-logo.png` |
+| **Repository path** | `tesseract-main/PHASE-01/public/landing/tesract-logo.png` |
+| **Served URL** | `/landing/tesract-logo.png` |
+| **Dimensions** | **635 × 635** |
+| **Aspect ratio** | 1:1 |
+| **Format** | PNG, 8-bit RGBA |
+| **Bytes** | 398,243 |
+| **SHA-256** | `9a39dca6dbbd5b94b8877f640a523863508add1213cdf8f53aff30bc43b14d85` |
+| **Opacity** | Fully opaque — alpha min/max both **255** (no transparency) |
+
+**Correct usage:** the centre-hero hub, where CSS supplies the corner radius so it can stay concentric with its surrounding white tile. Rendered at **92 × 92 with `border-radius: 18px`** on desktop, **58 × 58 / 13px** on mobile.
+
+**Background compatibility:** opaque, so it composites correctly on any background. On the site it sits on `#F6F6F7` canvas. Because the artwork has hard square corners, it **must** be given a CSS radius wherever it is shown — unrounded, it reads as a rectangle, not a badge.
+
+---
+
+### 2.3 Square icon — rounded corners baked in
+
+![TESRACT square icon — rounded corners baked into the artwork](tesseract-main/PHASE-01/public/landing/tesract-icon-square.png)
+
+| Attribute | Value |
+|---|---|
+| **Filename** | `tesract-icon-square.png` |
+| **Repository path** | `tesseract-main/PHASE-01/public/landing/tesract-icon-square.png` |
+| **Served URL** | `/landing/tesract-icon-square.png` |
+| **Dimensions** | **2048 × 2048** |
+| **Aspect ratio** | 1:1 |
+| **Format** | PNG, 8-bit RGBA |
+| **Bytes** | 2,792,105 |
+| **SHA-256** | `3fb9d227be5d1febdfbfa987714fc365f9c25b8a1f0dc3aaa3cf8061b1a5f1db` |
+| **Corner radius** | **19.2%** baked in; areas outside the squircle are **transparent** (alpha = 0 at the corners) |
+
+**Correct usage:** the nav lockup, the footer mark, and small badge contexts where a pre-rounded silhouette is wanted. Rendered in the live site at **38 × 38** (nav), **80 × 80** (footer, `md:` breakpoint), and smaller inline sizes.
+
+**Background compatibility:** transparent outside the squircle, so it works on any surface without a halo. In practice it is used on white and `#F6F6F7`.
+
+**Provenance:** upscaled from the 635² artwork by Lanczos with a 20% corner radius applied. Documented in `TesractLogo.tsx` as the supplied “Glowing Glass Diamond” artwork.
+
+---
+
+### 2.4 Wordmark
+
+**The live wordmark is HTML text, not an image.** It is rendered as live type, which keeps it selectable, searchable and crisp at any zoom.
+
+![TESRACT wordmark as rendered in the site footer](docs-assets/site-footer.png)
+
+*Caption: the footer lockup — 80px icon above the `TESRACT` wordmark at 36px / weight 800 / letter-spacing −1.26px, then four link columns.*
+
+| Attribute | Value |
+|---|---|
+| **Rendered as** | Live HTML `<span>` text |
+| **Font** | Geist, weight **800** |
+| **Nav size** | **20px**, letter-spacing **−0.7px** (−0.035em), colour `#0E0E11` |
+| **Footer size** | **36px** desktop / **28px** mobile, weight 800 |
+| **Lockup gap** | **10px** between icon and wordmark |
+| **Defined in** | `src/components/landing/TesractLogo.tsx` → `TesractWordmark` |
+
+**SVG variant — available but unused:**
+
+| Attribute | Value |
+|---|---|
+| **Filename** | `tesract-wordmark.svg` |
+| **Repository path** | `tesseract-main/PHASE-01/public/landing/tesract-wordmark.svg` |
+| **Dimensions** | 700 × 231 (viewBox), ratio **3.03:1** |
+| **Format** | SVG containing a single `<text>` element |
+| **Bytes** | 325 |
+| **SHA-256** | `18d60b96aca6b4b308ddc938507af73169b9e9a2b36f0dd14df63a4eea7b4b66` |
+
+```svg
+<svg width="700" height="231" viewBox="0 0 700 231" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="180" text-anchor="middle" fill="#000000"
+        font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        font-weight="800" font-size="152" letter-spacing="-6">TESRACT</text>
+</svg>
 ```
-tesseract1/                            ← Git repository root
-├── TESRACT_PROJECT_MASTER.md          ← this document
-└── tesseract-main/                     ← monorepo container
-    ├── README.md                       ← removed with legacy docs
-    ├── AGENTS.md                       ← Next.js-generated agent rules (not documentation)
-    ├── .github/workflows/
-    │   └── ci-public-view.yml          ← CI definition (see §15 — does not currently trigger)
-    ├── .gitignore
-    ├── PHASE-01/                       ← THE APPLICATION (the only code in the repo)
-    │   ├── src/
-    │   │   ├── app/
-    │   │   │   ├── layout.tsx          ← root layout, fonts, metadata
-    │   │   │   ├── page.tsx            ← the entire homepage
-    │   │   │   ├── globals.css         ← design tokens, keyframes (386 lines)
-    │   │   │   ├── favicon.ico         ← 16/32/48/64 multi-res
-    │   │   │   ├── icon.png            ← 512×512
-    │   │   │   └── apple-icon.png      ← 180×180
-    │   │   └── components/landing/     ← 15 landing components
-    │   ├── public/
-    │   │   └── landing/                ← 85 assets (53 jpg, 9 mp4, 13 png, 10 svg)
-    │   ├── .env.example
-    │   ├── next.config.ts
-    │   ├── tsconfig.json
-    │   ├── eslint.config.mjs
-    │   └── package.json
-    ├── PHASE-02/
-    │   └── README.md                   ← removed with legacy docs (empty phase)
-    └── TESSERACT/
-        ├── local-fonts/                ← Geist / Geist Mono / DM Mono + font mock harness
-        └── preview-screenshots/        ← gitignored QA captures
+
+⚠️ **Referenced by no component.** It is a `<text>`-based SVG that depends on Geist being installed on the viewer's machine, and its fill is hard-coded `#000000`. It would not render reliably as an external image. **Use the live HTML text lockup instead.** The file is preserved in the repository but should not be treated as the production wordmark.
+
+---
+
+### 2.5 Favicon
+
+![TESRACT favicon — all four embedded frames at 16, 32, 48 and 64 px](tesseract-main/PHASE-01/src/app/favicon.ico)
+
+| Attribute | Value |
+|---|---|
+| **Filename** | `favicon.ico` |
+| **Repository path** | `tesseract-main/PHASE-01/src/app/favicon.ico` |
+| **Served URL** | `/favicon.ico` — ✅ **HTTP 200** |
+| **Dimensions** | Multi-resolution: **16, 32, 48, 64 px** |
+| **Format** | ICO, RGBA — **all four frames embedded and verified** |
+| **Bytes** | 16,491 |
+| **SHA-256** | `4d3896cacd1385a2921e6bb6...` |
+
+**Correct usage:** browser tabs, bookmarks, history. Emitted as `<link rel="icon" type="image/x-icon" sizes="16x16">`.
+
+**Background compatibility:** transparent outside the squircle. **Verified legible at 16px** — the diamond silhouette survives the downsample because the white stroke is thick relative to the canvas.
+
+**Provenance:** Lanczos-downscaled from `tesract-icon-square.png` at each native frame size. **No redraw, no recolour, no distortion.**
+
+---
+
+### 2.6 Application icon
+
+![TESRACT application icon at 512 × 512](tesseract-main/PHASE-01/src/app/icon.png)
+
+| Attribute | Value |
+|---|---|
+| **Filename** | `icon.png` |
+| **Repository path** | `tesseract-main/PHASE-01/src/app/icon.png` |
+| **Served URL** | `/icon.png` — ✅ **HTTP 200** |
+| **Dimensions** | **512 × 512** |
+| **Format** | PNG, RGBA |
+| **Bytes** | 263,046 |
+| **SHA-256** | `972cf034530c8ef85ad37f84...` |
+
+**Correct usage:** modern browsers, bookmarks, PWA/OS icon contexts. Emitted as `<link rel="icon" type="image/png" sizes="512x512">`.
+
+**Background compatibility:** transparent outside the squircle; renders cleanly on both light and dark browser chrome.
+
+---
+
+### 2.7 Apple touch icon
+
+![TESRACT Apple touch icon at 180 × 180](tesseract-main/PHASE-01/src/app/apple-icon.png)
+
+| Attribute | Value |
+|---|---|
+| **Filename** | `apple-icon.png` |
+| **Repository path** | `tesseract-main/PHASE-01/src/app/apple-icon.png` |
+| **Served URL** | `/apple-icon.png` — ✅ **HTTP 200** |
+| **Dimensions** | **180 × 180** |
+| **Format** | PNG, RGBA |
+| **Bytes** | 39,380 |
+| **SHA-256** | `db7f55a03585b6dfcef4d7a4...` |
+
+**Correct usage:** iOS home-screen bookmarks, Safari favourites. Emitted as `<link rel="apple-touch-icon" type="image/png" sizes="180x180">`.
+
+**Background compatibility:** ⚠️ **iOS composites Apple touch icons against an opaque background and does not honour transparency** — it will substitute black where the source is transparent. Because this artwork has its own opaque squircle and only the four small outer corners are transparent, the result is visually acceptable. 📐 **Proposed:** a future version could ship an opaque, pre-composited 180² variant to eliminate any corner artefact entirely.
+
+---
+
+### 2.8 Open Graph / social sharing image
+
+![TESRACT Open Graph social sharing card at 1200 × 630](tesseract-main/PHASE-01/public/landing/og-tesract.png)
+
+| Attribute | Value |
+|---|---|
+| **Filename** | `og-tesract.png` |
+| **Repository path** | `tesseract-main/PHASE-01/public/landing/og-tesract.png` |
+| **Served URL** | `/landing/og-tesract.png` — ✅ **HTTP 200**, `image/png` |
+| **Dimensions** | **1200 × 630** — exact OG standard, verified from served bytes |
+| **Format** | PNG, RGB (no alpha) |
+| **Bytes** | 116,387 |
+| **SHA-256** | `aca6b55365100becaf03d2bf...` |
+
+**Composition:** `#0E0E11`→`#07090D` vertical gradient · 4px `#00A3FF` accent rule along the top · soft radial `#00A3FF` glow behind the mark · logo on a white rounded plate at native 1:1 proportions · `TESRACT` wordmark at 96px/800 tracked −0.035em · `CLIPPING CAMPAIGN PLATFORM` eyebrow in `#00A3FF` · two sublines in `#A8B0BE` · three-stat row (`$10M+ paid to creators` · `165B+ views delivered` · `460K+ creators`).
+
+**Palette compliance:** uses only `#00A3FF`, `#07090D`, `#0E0E11`, `#FFFFFF` plus neutral text greys. **No orange, coral, pink, peach, magenta or gold.** The logo is placed undistorted at native ratio — the artwork itself is untouched.
+
+**Correct usage:** Open Graph and Twitter card previews on all share targets.
+
+⚠️ **Release blocker:** the absolute URL is resolved from `metadataBase`, which falls back to `http://localhost:3000` until `NEXT_PUBLIC_APP_URL` is set. **Deployed pages will emit a localhost `og:image` and show no social image until this is configured.**
+
+---
+
+### 2.9 Asset inventory summary
+
+| Asset | Path | Dimensions | Format | Bytes | Verified |
+|---|---|---|---|---|---|
+| Primary logo | `public/landing/tesract-logo.png` | 635² | PNG RGBA | 398,243 | ✅ hash |
+| Square icon | `public/landing/tesract-icon-square.png` | 2048² | PNG RGBA | 2,792,105 | ✅ hash |
+| Wordmark SVG | `public/landing/tesract-wordmark.svg` | 700×231 | SVG text | 325 | ✅ hash, ⚠️ unused |
+| Stat badge | `public/landing/stat-badge.svg` | 24×24 | SVG | 210 | ✅ |
+| Open Graph card | `public/landing/og-tesract.png` | 1200×630 | PNG RGB | 116,387 | ✅ served |
+| Favicon | `src/app/favicon.ico` | 16/32/48/64 | ICO RGBA | 16,491 | ✅ 4 frames |
+| App icon | `src/app/icon.png` | 512² | PNG RGBA | 263,046 | ✅ |
+| Apple touch | `src/app/apple-icon.png` | 180² | PNG RGBA | 39,380 | ✅ |
+
+---
+
+## 3. LOGO USAGE RULES
+
+### 3.1 Approved rules — verified in the implementation
+
+These are binding and are already honoured by the live site.
+
+| # | Rule | Status |
+|---|---|---|
+| 1 | **Never** redraw, re-trace, recolour, regenerate, distort or substitute the artwork | ✅ Enforced — hashes unchanged |
+| 2 | Always **1:1** aspect ratio | ✅ Both assets square, rendered square |
+| 3 | Wordmark is **live text**, never a rasterised image | ✅ `TesractWordmark` is HTML |
+| 4 | Decorative marks carry `alt=""` + `aria-hidden="true"` | ✅ Present on all icon instances |
+| 5 | Use the 2048² asset only where a **baked** radius is wanted; use the 635² asset + CSS radius elsewhere | ✅ Documented in `TesractLogo.tsx` |
+| 6 | Logo is never the `<h1>`; the headline text is | ✅ Exactly 1 `<h1>`, contains no logo |
+
+### 3.2 Measured placements — the verified lockup system
+
+![TESRACT navigation bar as rendered](docs-assets/site-desktop-hero.png)
+
+*Caption: desktop hero at 1440px — floating nav with the 38px mark and 20px wordmark, typewriter headline, and the reel-card network around the hero hub.*
+
+| Location | Asset | Rendered size | CSS radius | Notes |
+|---|---|---|---|---|
+| **Nav bar** | `tesract-icon-square.png` | **38 × 38** | **8px** | + 10px gap + 20px/800 wordmark |
+| **Nav wordmark** | live text | 20px / 800 | — | `#0E0E11`, ls −0.7px |
+| **Hero hub (desktop)** | `tesract-logo.png` | **92 × 92** | **18px** | Concentric with surrounding white tile |
+| **Hero hub (mobile)** | `tesract-logo.png` | **58 × 58** | **13px** | Scales down proportionally |
+| **Footer** | `tesract-icon-square.png` | **80 × 80** (`md:`) | **20px** | Centred above the 36px wordmark |
+| **Inline/UI marks** | `tesract-icon-square.png` | 30–32 px | 0–8px | Small contextual uses |
+
+**Radius ratio holds consistently at ≈21–25% of the rendered edge** across all placements (8/38 = 21%, 18/92 = 20%, 20/80 = 25%, 13/58 = 22%). This is the de-facto lockup rule.
+
+### 3.3 Minimum sizes — 📐 PROPOSED, not approved
+
+> **These are recommendations derived from observing where the current artwork still reads. They are not owner-approved brand rules.**
+
+| Context | 📐 Proposed minimum | Rationale |
+|---|---|---|
+| Icon with baked radius | **38 × 38** | Smallest size shipped in the nav; sillhouette still legible |
+| Icon without radius (CSS-applied) | **58 × 58** | Smallest shipped hero size |
+| Favicon | 16 × 16 | ✅ **Already verified legible** |
+| Wordmark + icon lockup | 38px icon + 20px type | As shipped |
+
+Below ~32px the internal triangular fold begins to merge with the diamond stroke.
+
+### 3.4 Clear space — 📐 PROPOSED, not approved
+
+> **No clear-space rule exists in the codebase or any approved document.** The following is a recommendation only.
+
+📐 **Proposed:** maintain clear space equal to **25% of the mark's rendered width** on all sides, measured from the squircle edge. The current nav lockup respects roughly this (nav bar has ~20px vertical padding around a 38px mark ≈ 26%).
+
+### 3.5 Dark-background usage — 📐 PROPOSED, not approved
+
+> **The live site is light-theme only.** No dark-surface logo treatment has been approved.
+
+The artwork's indigo plate carries sufficient contrast against `#07090D`/`#0E0E11` **only where the white diamond stroke is the focal element**. 📐 **Proposed:** on dark surfaces, always use the full squircle plate at full opacity — never key out or recolour the gradient, and never use a bare white-outline variant, which does not exist and would need to be drawn (which rule 1 forbids).
+
+The OG image is the one dark-surface context that exists today, and it uses the plate on a **white rounded container** — a safe precedent.
+
+---
+
+## 4. COLOUR SYSTEM
+
+### 4.1 Approved brand palette — ✅ verified rendered
+
+![TESRACT colour palette — brand, surface, semantic and state colours with hex values](docs-assets/palette-swatches.png)
+
+*Caption: the full rendered palette. Brand row — `#00A3FF`, `#0055AA`, `#003E80`. Surface row — `#07090D`, `#F6F6F7`, `#FFFFFF`, `#EAEAEB`. Semantic row — `#967141`, `#10B981`, `#B81D1F`.*
+
+| Swatch reference | Role | HEX | RGB | Token | Rendered elements |
+|---|---|---|---|---|---|
+| 1st in row 1 | **Primary accent** | `#00A3FF` | `rgb(0, 163, 255)` | `--color-brand-accent` | **53** |
+| 2nd in row 1 | **Secondary blue** | `#0055AA` | `rgb(0, 85, 170)` | `--color-brand-deep` | **39** |
+| 3rd in row 1 | **Navy** | `#003E80` | `rgb(0, 62, 128)` | `--color-brand-navy` | **4** |
+
+Defined in `src/app/globals.css` under the comment `/* TESRACT Brand Palette */`.
+
+> **Note on swatches.** GitHub sanitises inline CSS, so colour blocks cannot be built with HTML `style` attributes. The board above is a **committed PNG generated from the exact HEX values** (`docs-assets/palette-swatches.png`), so it renders identically everywhere and needs no external service. The **HEX values in the tables remain the authoritative reference.**
+
+```text
+#00A3FF  ████  Primary accent   rgb(0, 163, 255)    Electric blue — CTAs, links, focus rings
+#0055AA  ████  Secondary blue   rgb(0, 85, 170)     Deep blue — primary buttons, brand text
+#003E80  ████  Navy             rgb(0, 62, 128)     Hover/pressed depth, rare accents
 ```
 
-**Note on naming.** The repository is `tesseract1` and the container folder is `tesseract-main`. Both are **historical path names**, not brand marks. The rendered brand is **TESRACT** everywhere in the UI (verified: 16 occurrences desktop/tablet, 15 mobile; **zero** `TESSARACT`, zero `Tesract`).
+### 4.2 Light-surface tokens — ✅ active
 
-**Phase governance.** The project is organised as numbered phases with a lock policy: PHASE-01 (this site) is released and frozen; PHASE-02 onward (Brand Dashboard, Creator Dashboard, Auth, Campaigns API, Verification, Payments, Admin, Integrations) are **not started** and contain no code.
+The site is **light-theme only**, hard-locked by `className="light …"` on `<html>`.
 
----
+| Role | HEX | Verified rendered value |
+|---|---|---|
+| Page canvas | `#F6F6F7` | ✅ `rgb(246, 246, 247)` |
+| Surface default | `#FFFFFF` | ✅ `rgb(255, 255, 255)` |
+| Surface raised | `#FFFFFF` | ✅ |
+| Surface sunken | `#EAEAEB` | ✅ |
+| Outline default | `#EAEAEB` | ✅ `rgb(234, 234, 235)` |
+| Outline strong | `#C9CDD4` | ✅ |
+| Interactive secondary outline | `#D2D5DB` | ✅ `rgb(210, 213, 219)` |
+| Text default | `#0E0E11` | ✅ `rgb(14, 14, 17)` |
+| Text subtle | `#4D5562` | ✅ |
+| Text ghost | `#6E7684` | ✅ |
+| Text brand | `#0055AA` | ✅ |
+| Text positive | `#007A45` | ✅ |
+| Text negative | `#B81D1F` | ✅ |
+| **Text warning (active)** | **`#967141`** | ✅ 4 elements |
+| Interactive primary default | `#0055AA` | ✅ |
+| Interactive primary hover | `#003E80` | ✅ |
+| Interactive primary pressed | `#002D5E` | ✅ |
 
-## 3. TECHNOLOGY STACK
+### 4.3 Dark-surface tokens — 🔴 inactive
 
-| Layer | Technology | Version | Notes |
+| Token | Value in `:root` | Status |
+|---|---|---|
+| `--text-warning` | **`#FABD6D`** (`globals.css:136`) | 🔴 **Inactive** — overridden by `.light` |
+| Dark surface values | Present on `:root` | 🔴 **Inactive** — always overridden |
+
+⚠️ **This distinction matters.** `--text-warning` has **two different values**:
+
+- `:root` (line 136) → `#FABD6D` — a warm amber
+- `.light` (line 178) → `#967141` — a muted bronze
+
+Because the site is light-locked, **`#967141` is the only value that ever renders.** The amber value is dormant code. Any future dark theme would surface the **prohibited amber** — a latent brand conflict worth noting before dark mode is attempted.
+
+### 4.4 Prohibited colours — ✅ audit clean
+
+| Family | Active occurrences | Status |
+|---|---|---|
+| `#F59E0B` amber | **0** | ✅ Removed |
+| Orange | 0 | ✅ |
+| Coral | 0 | ✅ |
+| Pink | 0 | ✅ |
+| Peach | 0 | ✅ |
+| Magenta | 0 | ✅ |
+| Gold | 0 | ✅ |
+
+**History:** `#F59E0B` previously appeared at two sites in `AntiFraudTrustSection.tsx` (lines 545 and 574) as a sub-90 score indicator. It was replaced with `#967141`, the light-theme `--text-warning` token value, deliberately preserving the below-threshold vs. success distinction rather than flattening it to neutral.
+
+**The below-threshold signal is conveyed by two channels** — the bronze hue *and* the numeric score (“84%” against “98 / 97 / 96%”). This means the meaning survives for colour-blind users and in greyscale. Score bars at or above 90 remain `#10B981` green.
+
+### 4.5 Two-button treatment — ✅ both approved
+
+| Context | Resting fill | Radius | Size |
 |---|---|---|---|
-| Framework | Next.js | 16.x (`^16.0.0`, resolves to 16.5.0) | App Router |
-| UI library | React | `^19.1.0` | Server + client components |
-| Styling | Tailwind CSS | `^4.1.0` (`@tailwindcss/postcss`) | v4 CSS-first config via `@theme` |
-| Icons | lucide-react | `^0.511.0` | 84 SVGs render on the homepage |
-| Language | TypeScript | `^5.8.0` | `strict: true` |
-| Linting | ESLint 9 + `eslint-config-next` | `^9.39.5` / `^16.5.0` | Flat config |
-| Fonts | `next/font/google` | — | Geist, Geist Mono, DM Mono |
+| Nav **Book a call** | `#00A3FF` | 12px | 14px / 500, height 36 |
+| Hero **Launch a campaign** | `#0055AA` | 16px | 16px / 500, height 48, padding 12×24 |
+| Outline **Contact us** | `#FFFFFF` on `#D2D5DB` border | 16px | 16px |
 
-**Build configuration highlights**
-
-- `next.config.ts` sets `images.unoptimized = true` — **all images are served raw**; Next's image optimiser is disabled. This is why plain `<img>` is used throughout rather than `next/image`, and why the build emits 20 `@next/next/no-img-element` lint warnings (non-blocking).
-- `tsconfig.json` uses the `@/*` → `./src/*` path alias and excludes `node_modules` and `TESSERACT`.
-- The app is **fully static**: every route prerenders at build time. There is no server runtime logic, no API routes, no middleware.
+Both accent treatments coexist by design: `#00A3FF` for the persistent nav action, `#0055AA` for the in-page primary CTA.
 
 ---
 
-## 4. ROUTES AND PAGES
+## 5. TYPOGRAPHY
 
-| Route | Type | Status | Notes |
-|---|---|---|---|
-| `/` | Static page | ✅ **200** | The entire website. 300,722 bytes of HTML |
-| `/_not-found` | Static page | ✅ **404** | Auto-generated Next.js not-found |
-| `/icon.png` | Static asset route | ✅ **200** | Generated from `src/app/icon.png` |
-| `/apple-icon.png` | Static asset route | ✅ **200** | Generated from `src/app/apple-icon.png` |
-| `/favicon.ico` | Static asset | ✅ **200** | Served from `src/app/favicon.ico` |
-| `/music` | — | ✅ **404** | **Not built.** The Music page was rejected and fully rolled back |
-| `/discover` | — | ✅ **404** | **Not built.** Referenced in UI copy as a Phase 2 route |
-| Any other path | — | ✅ **404** | No catch-all; no other pages exist |
+### 5.1 Font availability — verified from the live browser
 
-**There is exactly one page.** Every “page” a visitor might expect — Privacy Policy, Careers, Blog, Help Centre, Creator Terms, Discover — is **not a route**. Those words appear as buttons that open an explanatory modal instead (see §7).
+| Font | Approved role | File present? | Registered in `document.fonts`? | Loaded? | Rendered? |
+|---|---|---|---|---|---|
+| **Geist** | Interim working font | ✅ via `next/font/google` | ✅ `100 900` | ✅ **`status: loaded`** | ✅ **Exclusively** |
+| Geist Mono | Mono | ✅ | ✅ `100 900` | 🟡 `unloaded` | ❌ none |
+| DM Mono | Mono | ✅ 400, 500 | ✅ | 🟡 `unloaded` | ❌ none |
+| **Mona Sans** | Primary (approved) | ❌ **none** | ❌ **absent** | ❌ | ❌ |
+| **Asen Pro** | Secondary (approved) | ❌ **none** | ❌ **absent** | ❌ | ❌ |
 
----
+### 5.2 Mona Sans and Asen Pro — definitive status
 
-## 5. PAGE ANATOMY — SECTION BY SECTION
+**Both are unavailable and unimplemented.** This is not a nuance; it is a confirmed absence backed by five independent tests.
 
-The homepage renders **6 `<section>` elements** in a fixed order, followed by a footer. Measured heights are at 1440px desktop.
-
-### 5.1 Hero — `<section id="top">`
-
-**Height:** 888px · Framework: single `<h1>`
-
-| Element | Verified detail |
-|---|---|
-| Stat pill | `165B+` / “views delivered” with animated dot |
-| `<h1>` | **68px / 700 / ls −2.38px / lh 72.08px**, Geist |
-| Headline | “Thousands of creators, posting your **[typewriter word]**.” |
-| Typewriter words | `brand` · `music` · `app` · `game` · `story` — cycling with a full retype cycle |
-| Sub-copy | “Launch clipping, music and UGC campaigns. Track every post. Only pay for verified views. All in one place.” |
-| CTA 1 | **Launch a campaign** — `#0055AA` fill, 193×48, radius 16px → opens a “Coming Soon” notice modal |
-| CTA 2 | **Contact us** — white/outline, 132×50 → opens the booking modal on the *form* tab |
-| Visual | 8 floating reel cards (desktop) / 4 (mobile) on an animated network around a central logo hub, with Bezier connector trails and floating view-count badges |
-
-✅ **Verified working.** The typewriter was observed cycling `brand. → music. → app.` in live sampling; it is suppressed under `prefers-reduced-motion`.
-
----
-
-### 5.2 How it works — `<section>`
-
-**Height:** 735px · Heading: **“How it works”** (48px/700)
-
-Three cards, each containing a **live interactive mockup** rather than a static image:
-
-| # | Card | Mockup behaviour |
+| Test | Mona Sans | Asen Pro |
 |---|---|---|
-| 1 | **Create your campaign** | A simulated “New campaign” form with `Rate` and `Total budget` **editable text inputs** (`hiw-rate-input`, `hiw-budget-input`) and a “Launch campaign” button with an animated cursor. Platform icons TikTok + Instagram |
-| 2 | **Creators join and post** | An animated stack of creator clips with a floating green earnings badge |
-| 3 | **See your results** | A “Results” panel with `8.3M` views delivered / `315` total posts and a `chart-draw` line chart on a 7/14/28-day axis |
+| Font file anywhere in repository | ❌ none | ❌ none |
+| `@font-face` rule in built CSS | ❌ **0** | ❌ **0** |
+| Present in `document.fonts` | ❌ absent | ❌ absent |
+| Network request issued | ❌ none | ❌ none |
+| **Width-canary at 80px** | **1312.00 px** | **1312.00 px** |
+| *Baseline — deliberately nonexistent font* | *1312.00 px* | — |
+| Geist (control) | **1179.00 px** | — |
 
-✅ **Verified.** The budget/rate inputs accept typed values. Charts animate on reveal.
+*The width-canary renders an identical test string in each candidate stack. A font that does not exist falls back to the same generic, producing **identical** width. Mona Sans and Asen Pro both measure exactly 1312.00 px — indistinguishable from a font name that does not exist. Geist measures 133 px narrower, proving it is genuinely installed.*
 
----
+**Why they are missing:**
 
-### 5.3 Anti-fraud / trust — `<section>`
+- **Asen Pro** — a paid commercial typeface (Creative Fabrica, by *asenbayu*). No licensed copy exists in the project. It cannot be obtained legitimately from inside this repository.
+- **Mona Sans** — open-source under OFL-1.1 at `github/mona-sans`. **Obtainable, but deliberately not added**, because introducing it would silently change the site's rendered typography — itself a design change requiring owner sign-off.
 
-**Height:** 1658px (the tallest) · Heading: **“Every view is checked. Only real ones get paid.”** (48px/700, with “real” in brand blue)
+**Decision in force:** keep Geist until licensed files are supplied. **Never invent font files and never silently substitute.**
 
-Two distinct blocks:
+### 5.3 Font stacks as configured
 
-**(a) Verification pipeline** — three columns: **Submitted → Checked → Decided**
+```css
+--font-sans: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI",
+             Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
 
-| Column | Verified content |
-|---|---|
-| Submitted | Rotating queue of creator submissions: `@animeclips` (just now, TikTok), `@kira.edits` (1 min ago, Instagram), `@nightdrivefm` (3 min ago, YouTube), `@vee.drive` (6 min ago, TikTok) |
-| Checked | Four check rows each with a progress bar and verdict: **AI scan** ✓ Pass, **Engagement** ✓ Pass, **Device match** ✓ Pass, **Trust score** — Checking |
-| Decided | A phone mockup with `1,284,302 views` and a “Live” badge |
+--font-mono: var(--font-geist-mono), var(--font-dm-mono), ui-monospace,
+             SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+```
 
-Below: a “Re-checked” pill and the line “Every live post is checked again on each refresh, 24/7.”
-
-**(b) Trust showcase carousel** — 3 steps, each with a heading, body copy and a distinct animated visual:
-
-| Step | Title |
-|---|---|
-| 1 | Data from the platforms, not screenshots |
-| 2 | Every creator builds a track record |
-| 3 | What's caught once is blocked everywhere |
-
-🟡 **Partial — carousel has a control/slide mismatch.**
-- The carousel is driven by **3** `TRUST_STEPS`, auto-advancing every **7000 ms** via a progress bar that resets on completion.
-- It renders only **2** panel cards in the DOM (`[data-part="recent-card"]`), not 3.
-- Manual `Previous` / `Next` buttons exist (`aria-label="Previous"` / `"Next"`) and **do** change state.
-- ⚠️ During scripted clicking, after a few steps the panels could measure opacity 0 mid-transition — the content is genuinely present and does resolve when observed with a settle delay, but **the step count (3) does not match the number of distinct rendered panels (2)**. This is a real inconsistency worth fixing, not a rendering artefact.
-
-**Step 2 panel content (verified in render):** `@loopdive` · Creator since March · **RECENT POSTS / REAL VIEWS** — four posts with scores **98 %**, **97 %**, **84 %**, **96 %** — plus a **TRACK RECORD** strip reading “42 checked, 41 of 42 posts clean”.
-
-**Score bar colour semantics — verified:**
-
-| Score | Colour | Meaning |
-|---|---|---|
-| ≥ 90 | `#10B981` green | Clean |
-| < 90 (the 84 % post) | `#967141` muted bronze | Needs review |
-
-`#967141` is the light-theme `--text-warning` token value (`globals.css:178`). Below-threshold status is conveyed by hue *and* by the numeric score, so the meaning survives without relying on colour alone.
-
----
-
-### 5.4 Dashboard preview — `<section>`
-
-**Height:** 1131px · Heading: **“Launch and manage your campaigns”** (48px/700)
-
-A high-fidelity **simulated product dashboard** — this is a mockup, not a working app.
-
-- **Outer tabs:** `Launch` · `Track` · `Verify` (underline indicator)
-- **Inner app shell:** sidebar (TESRACT logo, `Halcyon Studios` workspace switcher, nav: Dashboard / Campaigns / Analytics / Balance / Boost codes) + top bar (`+ New Campaign`, `$4,260.00`, `Support`)
-- **Dashboard view:** headline **“17% more views than you paid for”**, metric tiles `Verified views 21.6M` / `Spent $32,788`, a `7D / 30D / 90D / All time` range selector, and an animated area chart (27 Aug → 24 Sep, 0–2M axis)
-- **Campaigns view:** filter chips `All 99+` `Draft 6` `In review 1` `Scheduled 1` `Live 7` `Ended 92`; campaign rows (e.g. `Joe Rogan [CLIPPING]` · Live · 4.8M)
-- **Analytics view:** metric toggles `Views · 21.6M` `Spent · $32,788` `Posts · 839` `Likes · 1.7M` `Comments · 40K` `Shares · 61K` `Saves · 147K` `Engagement · 9.0%`, plus `Daily` / `Cumulative`
-
-✅ **Verified working.** Clicking `Dashboard` → `Campaigns` → `Analytics` was tested and the selected tab state changed correctly each time (`selected=['Dashboard']` → `['Campaigns']` → `['Analytics']`). The `Launch` / `Track` / `Verify` outer tabs also switch views.
-
-⚠️ **The filter chips do not change the rendered data.** They are presentational; clicking them does not filter the campaign list. This is expected for a mockup but should not be mistaken for working filtering.
-
-⚠️ **All figures are illustrative.** `21.6M views`, `$32,788 spent`, `17% more views`, `$4,260.00 balance` and every campaign name are fabricated demo content. They are **not** real TESRACT results and must never be presented as such.
-
-✅ **Partial honest labelling.** The sidebar displays a `Demo preview mode` label, and the campaigns empty state reads “No demo campaigns match your current filter.” A visitor who reads the sidebar is told this is a demo.
-
----
-
-### 5.5 Reviews — `<section>`
-
-**Height:** 583px · Heading: **“What creators are saying”** (48px/700) · Sub-copy: “Reference creator feedback showcase from across the network.”
-
-Four review cards, each 5-star, with date, quote, name and country:
-
-| Reviewer | Date | Country |
-|---|---|---|
-| arai | 2026-04-18 | Nigeria |
-| Kyote | 2025-12-08 | United States |
-| Vinay Kumar N | 2026-03-06 | India |
-| Max Red | 2025-11-17 | India |
-
-A **“See more reviews”** button toggles to **“Show less”**.
-
-🟡 **Partial.** The toggle works and was verified (label changes `See more reviews` → `Show less`), but **no additional reviews appear** — the button changes state without adding content. Whether more reviews exist in source to reveal is not evident; the visible effect is a no-op expansion.
-
----
-
-### 5.6 FAQ — `<section>`
-
-**Height:** 1168px · Heading: **“Questions before you launch?”** (48px/700)
-
-Two audience tabs — **Brands** / **Creators** — and an accordion.
-
-**Brands tab — 10 questions (verified):**
-
-1. How is TESRACT different from influencer marketing or hiring an agency?
-2. What does TESRACT cost?
-3. How do you prevent bots and fake views?
-4. Who decides which videos get paid?
-5. How fast can a campaign go live?
-6. How do I pay for a campaign?
-7. What happens to budget that isn't spent?
-8. Can I track streams and sound usage from my campaign?
-9. Can I boost the best-performing posts as ads?
-10. I run an agency. Can I manage my clients' campaigns on TESRACT?
-
-✅ **Verified working.** The accordion opens and closes; `aria-expanded` toggles correctly (`→ true` on open, `→ false` on close). Question 1 renders expanded by default. The Brands/Creators toggle switches question sets.
-
----
-
-### 5.7 Footer
-
-- Centred brand lockup: 64px logo (80px at `md`) above the **TESRACT** wordmark at 36px/800
-- **Four link columns:** Product · Legal · Company · Resources
-- Contact line with a **Contact us** button
-- **Four social icon buttons:** TikTok, Instagram, X, Discord (16×16)
-- Copyright: `© 2026 TESRACT. All rights reserved.`
-
-⚠️ **No footer link is a real link.** Every item in every column is a `<button>` that opens a scope-notice modal (see §7). No `<a href>` exists in the footer.
-
----
-
-## 6. INTERACTIVE FEATURES — VERIFICATION MATRIX
-
-Every interaction below was exercised in a live browser.
-
-| Feature | Trigger | Verified behaviour | Status |
-|---|---|---|---|
-| **Booking modal** | `Book a call` (nav + mobile menu + footer `Support`) | Opens full-screen dialog, lock body scroll, focus management | ✅ |
-| └ Step 1 form | — | 5 fields: `fullName`, `email`, `phone`, `company`, `website` + country selector (IN +91 default) | ✅ |
-| └ Empty validation | Submit with no data | **5 fields** marked `aria-invalid` with messages (“Enter your full name”, “Enter your email address”, “Enter your phone number” …) | ✅ |
-| └ Step 2 | Valid submit | Advances to a preserved-details summary, email shown, phone normalised to `+91 5551234567`, `Example 30-minute slots` grid, `Back` and `Close Demo Preview` | ✅ |
-| └ Honest labelling | Step 2 | Banner: **“Demo Preview · Calendar Coming Soon”** — “Live calendar booking is not yet connected… No real appointment was scheduled and no data was sent to a server.” | ✅ *(exemplary)* |
-| └ Draft persistence | Close & reopen | Draft stored in `sessionStorage` (`tesseract_book_call_draft_v1`) | ✅ |
-| └ Dismissal | `Escape`, backdrop click, X | All close correctly; body overflow restored | ✅ |
-| **Contact form modal** | `Contact us` (hero, footer) | Opens the same modal on the **form** tab | ✅ |
-| **“Coming Soon” notice** | Hero `Launch a campaign` | Notice modal, badge “Coming Soon”, title “Campaign Launch Portal Coming Soon” | ✅ |
-| **Industries dropdown** | `Industries` (nav) | Opens 300px menu, `aria-expanded="true"`, five items: **Music**, **Streamers**, **Gaming**, **Movies**, **Brands**, each with a description | ✅ |
-| └ Industry selection | Any industry | Opens notice modal titled `TESRACT for {label}` explaining sub-pages are outside Phase 1 scope | ✅ |
-| **/discover notice** | `For creators`, footer `Browse campaigns` | Notice modal, badge “Phase 2 Route (/discover)” | ✅ |
-| **Scope notice** | Any footer column link | Notice modal, badge “Public View Scope” | ✅ |
-| **Mobile menu** | Hamburger (≤ 767px) | Opens full-height panel, `aria-expanded="true"`, body scroll locked, shows Industries, For creators, `Launch a campaign`, `Book a call` | ✅ |
-| **FAQ accordion** | Any question | Expands/collapses, `aria-expanded` toggles | ✅ |
-| **FAQ audience tabs** | `Brands` / `Creators` | Switches question set | ✅ |
-| **Dashboard tabs** | `Launch`/`Track`/`Verify`, `Dashboard`/`Campaigns`/`Analytics` | View switches, selected state updates | ✅ |
-| **Anti-fraud carousel** | `Previous`/`Next`, auto-advance | Advances on 7 s timer; arrows work | 🟡 *see §5.3* |
-| **Reviews toggle** | `See more reviews` | Label flips to `Show less` | 🟡 *no new content* |
-| **Budget/rate inputs** | Typing in How-it-works card | Editable, accept input | ✅ |
-| **Video playback** | 39 `<video>` elements | Autoplay, muted, `loop`, `playsInline`, `poster` set; 13–17 playing concurrently | ✅ |
-| **Nav `Launch a campaign`** | Nav bar (desktop + mobile menu) | ⚠️ **No handler at all** — clicking does nothing | ⚠️ **Defect** |
-
-### ⚠️ Defect: nav “Launch a campaign” is inert
-
-The nav bar button at `LandingNav.tsx:203–208` (desktop) and `:326–332` (mobile menu) has **no `onClick` prop**. Compare the adjacent `Book a call` button, which wires `handleBookCall`.
-
-**Observed:** clicking it produces no modal, no navigation, no scroll, no state change. The hero’s identically-labelled button **does** work (opens the Coming Soon notice).
-
-This is the single clearest functional defect in the site: a primary conversion button is dead. It is visually indistinguishable from the working one. **Recommend wiring it to the same “Coming Soon” notice handler as the hero CTA.**
-
----
-
-## 7. NAVIGATION AND SITE-WIDE LINK BEHAVIOUR
-
-This is the most important architectural fact about the site and the most easily misread.
-
-**There is exactly one real `href` in the entire rendered document:** `#top` (used twice — the desktop and mobile logo). **Every other navigational element is a `<button>` with no `href`.**
-
-| Element | Looks like | Actually does |
-|---|---|---|
-| Logo (nav, ×2) | Link to home | `<a href="#top">` — scrolls to top ✅ genuine |
-| Industries | Dropdown | Opens menu → notice modal |
-| For creators | Nav link | Opens “/discover — Phase 2” notice modal |
-| Launch a campaign (nav) | Button | ⚠️ **Nothing** |
-| Book a call | Button | Booking modal |
-| All 4 footer columns (~20 items) | Links | Scope-notice modals |
-| 4 social icons | Social links | Scope-notice modals |
-| See more reviews | Button | Toggles label |
-| Browse campaigns | Link | “/discover — Phase 2” notice modal |
-
-### Why this is defensible
-
-This is a **deliberate Phase-1 scope decision**, not an oversight. The notice modal states it explicitly: *“{Label} is outside the Phase 1/Phase 2 Public View scope (/ and /discover).”* Rather than shipping `href="#"` dead links or 404s, the site acknowledges the gap. From a UX standpoint this is better than broken links.
-
-### Why it matters for documentation
-
-**Do not describe this site as having pages, navigation, or a working footer.** It does not. A reader looking for a Privacy Policy will find a modal saying one is out of scope. Search engines see one indexable page.
-
-**SEO consequence:** with a single page and no `<a href>` link graph, there is no internal linking. All value must come from the one page.
-
----
-
-## 8. VISUAL DESIGN SYSTEM
-
-### 8.1 Brand palette — verified in render
-
-| Role | HEX | RGB | Verified usage |
-|---|---|---|---|
-| Primary accent | `#00A3FF` | `rgb(0,163,255)` | **53 elements** |
-| Secondary blue | `#0055AA` | `rgb(0,85,170)` | **39 elements** |
-| Navy | `#003E80` | `rgb(0,62,128)` | **4 elements** |
-
-Defined in `globals.css` as `--color-brand-accent`, `--color-brand-deep`, `--color-brand-navy`.
-
-### 8.2 Light-theme surfaces (measured)
-
-| Token | Value |
-|---|---|
-| `--interface-surface-canvas` | `#F6F6F7` (page background — verified `rgb(246,246,247)`) |
-| `--interface-surface-default` | `#FFFFFF` |
-| `--interface-surface-sunken` | `#EAEAEB` |
-| `--interface-outline-default` | `#EAEAEB` |
-| `--interface-outline-strong` | `#C9CDD4` |
-| `--text-default` | `#0E0E11` (verified `rgb(14,14,17)`) |
-| `--text-subtle` | `#4D5562` |
-| `--text-ghost` | `#6E7684` |
-| `--text-brand` | `#0055AA` |
-| `--text-positive` | `#007A45` |
-| `--text-negative` | `#B81D1F` |
-| `--text-warning` (light) | `#967141` |
-
-### 8.3 Theme state
-
-The site is **light-theme only**, hard-locked via `className="light …"` on `<html>` (`layout.tsx:74`). Dark-theme token values exist in `:root` but are always overridden by `.light`. There is **no theme switcher**, no `localStorage` theme key, and no `prefers-color-scheme` handler.
-
-⚠️ Note: `--text-warning` is **`#FABD6D`** (amber) in `:root` at `globals.css:136` and **`#967141`** in `.light` at `:line 178`. Because the site is light-locked, `#967141` is the effective value everywhere. The amber value is dormant, not active.
-
-### 8.4 Radius scale
-
-| Utility | Value | Tailwind default |
-|---|---|---|
-| `rounded-xs` | 8px | 2px |
-| `rounded-sm` | 12px | 4px |
-| `rounded-md` | 16px | 6px |
-| `rounded-lg` | **20px** (`--radius-lg: 20px`) | 8px |
-| `rounded-xl` | 12px | 12px |
-| `rounded-2xl` | 16px | 16px |
-
-Measured in the live DOM: cards **16px**, nav bar **16px**, nav buttons **12px**, hero buttons **16px**, logo marks **8 / 13 / 16 / 18px**.
-
-### 8.5 Spacing scale (custom named — **not** Tailwind numeric)
-
-`xxs` 1 · `xs` 2 · `s` 4 · `sm` 6 · **`md` 8** · `mml` 10 · `ml` 12 · **`lg` 16** · **`xl` 20** · `2xl` 24 · `3xl` 32 · `4xl` 40 · `5xl` 48 · `6xl` 56 · `7xl` 64 (px)
-
-⚠️ **These shadow Tailwind's numeric scale.** `gap-md` = **8px** (not 16px), `gap-lg` = **16px** (not 24px), `px-xl` = **20px** (not 20px-equivalent-by-name). Anyone extending this project must recreate this scale exactly or spacing will drift.
-
-### 8.6 Components (measured)
-
-| Component | Specification |
-|---|---|
-| **Nav bar** | `position: fixed`, `max-width: 1200px`, `rgba(255,255,255,0.8)` + `backdrop-filter: blur(12px)`, border `#EAEAEB`, radius **16px**, shadow `0 2px 15px rgba(7,9,13,0.12)`, height 72px |
-| **Card** | `#FFFFFF`, border `#EAEAEB`, radius **16px**, padding 20px, shadow `0 4px 12px rgba(7,9,13,0.08)` |
-| **Primary button** | `#0055AA` fill → `#003E80` hover, radius 12–16px, weight 500, 14–16px, `active:scale-[0.98]`, `hover:-translate-y-0.5` |
-| **Accent button** | `#00A3FF` fill → `#008CE0` hover → `#0055AA` active, white label, radius 12px |
-| **Outline button** | white fill, `#EAEAEB`–`#C9CDD4` border, radius 12px |
-| **Input** | height 50px, radius 12px, rest `#FAFAFB` on `#EAEAEB`, focus white on `#00A3FF` + ring, error `#B81D1F` |
-| **Focus ring** | always `2px #00A3FF` with 2px offset |
-
-### 8.7 Prohibited colours — audit result
-
-Approved brand colours exclude orange, coral, pink, peach, magenta and gold.
-
-| Colour family | Active occurrences | Verdict |
-|---|---|---|
-| `#F59E0B` amber | **0** | ✅ Removed (previously 2 sites) |
-| coral / pink / peach / magenta / gold | **0** | ✅ None |
-| `#967141` muted bronze | **4** (2 score bars, 2 borders) | ✅ Approved semantic warning token |
-
-All four `#967141` uses sit inside the anti-fraud mockup as below-threshold indicators, not brand chrome.
-
----
-
-## 9. TYPOGRAPHY
-
-### 9.1 Fonts actually loaded
-
-| Font | Registered in `document.fonts` | Loaded | Rendered |
-|---|---|---|---|
-| **Geist** | ✅ weight `100 900` | ✅ **`status: loaded`** | ✅ **The only font used** |
-| Geist Mono | ✅ `100 900` | 🟡 `unloaded` | None on the landing page |
-| DM Mono | ✅ 400, 500 | 🟡 `unloaded` | None on the landing page |
-| **Mona Sans** | ❌ **Absent** | ❌ | ❌ |
-| **Asen Pro** | ❌ **Absent** | ❌ | ❌ |
-
-**Computed `font-family` is identical for every element category** — H1, H2, paragraphs, buttons, nav and footer — at all three viewports:
+**Computed on every element category** — H1, H2, paragraphs, buttons, nav, footer — at all three viewports, identical:
 
 ```css
 Geist, "Geist Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI",
 Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif
 ```
 
-**Network proof:** 4 font files requested, all HTTP 200, all `font/woff2`. Built CSS maps them to Geist (69,912 B + 71,248 B) and DM Mono (14,820 B + 14,988 B). **Zero requests for Mona Sans or Asen Pro.**
+Geist is first in the stack **and** is the face that actually paints. There is no fallback degradation in practice.
 
-### 9.2 Mona Sans and Asen Pro — definitive status
+### 5.4 Type hierarchy — measured
 
-Both are **name-only references in prose documentation**. They are not present, not declared, not requested, not loaded, and not rendered.
-
-| Test | Mona Sans | Asen Pro |
-|---|---|---|
-| Font file in repository | ❌ none | ❌ none |
-| `@font-face` rule in built CSS | ❌ 0 | ❌ 0 |
-| Registered in `document.fonts` | ❌ no | ❌ no |
-| Network request made | ❌ no | ❌ no |
-| Width-canary measurement (80px test string) | **1312.00 px** | **1312.00 px** |
-| Baseline (deliberately nonexistent font) | **1312.00 px** | — |
-| Verdict | **Absent — falls back identically to a nonexistent font** | **Absent** |
-
-*The width-canary test renders identical text in the candidate stack and in a guaranteed-missing font. Identical width proves the family has no glyphs available to the browser. Geist measured 1179.00 px — 133px narrower — proving it is genuinely installed.*
-
-**Reasons:** Asen Pro is a **paid commercial typeface** (Creative Fabrica) with no licensed copy in the project. Mona Sans is open-source (OFL-1.1, `github/mona-sans`) but was deliberately **not** added, because introducing it would silently change the site's rendered typography — itself a design change requiring sign-off.
-
-**These fonts must not be described as implemented in any form.**
-
-### 9.3 Type hierarchy (browser-verified)
-
-| Element | Desktop 1440 | Tablet 768 | Mobile 390 |
+| Level | Desktop 1440 | Tablet 768 | Mobile 390 |
 |---|---|---|---|
 | **H1** | **68px** / 700 / lh 72.08 / ls −2.38px | **58px** / 700 / lh 61.48 / ls −2.03px | **39.78px** / 700 / lh 43.76 / ls −1.39px |
 | **H2** | **48px** / 700 / ls −1.44px | 48px / 700 | **32px** / 700 / ls −0.96px |
-| **H3** | 20px / 18px / 16px / 36px / 28px | same | same |
+| **H3** | 20 / 18 / 16px | same | same |
+| **H3 (footer wordmark)** | 36px / 800 / ls −1.26px | 36px / 800 | 28px / 800 / ls −0.98px |
 | **Body `<p>`** | 16px / 400 / `#0E0E11` | 16px | 16px |
-| Nav buttons | 14px / 500 | 14px / 500 | 14px / 500 |
-| Hero buttons | 16px / 500 | 16px / 500 | 16px / 500 |
-| Footer wordmark | 36px / 800 / ls −1.26px | 36px / 800 | 28px / 800 / ls −0.98px |
+| **Buttons (nav)** | 14px / 500 | 14px / 500 | 14px / 500 |
+| **Buttons (hero)** | 16px / 500 | 16px | 16px |
+| **Nav wordmark** | 20px / 800 / ls −0.7px | same | same |
 
-**Letter-spacing rule:** display type tightens (−0.03em to −0.035em); micro-labels open up (+0.04em to +0.06em).
-**Weights in use:** 400, 500, 600, 700, 800.
+**Weights observed in use:** 400, 500, 600, 700, 800.
+**Letter-spacing principle:** display type tightens (−0.03 to −0.035em); micro-labels open (+0.04 to +0.06em).
 
-### 9.4 Documented font scale tokens
+### 5.5 Type scale tokens
 
-`text-heading-h1` 36/48 · `h2` 30/42 · `h3` 24/36 · `h4` 20/28 · `h5` 18/26 · `h6` 16/24 (all weight 700). Copy: `body-regular` 16/24 400 · `body-strong` 16/24 500 · `body-sm-regular` 14/20 400 · `body-sm-strong` 14/20 500 · `caption` 12/16 400 · `label` 12/16 500.
+| Token | Size / Line-height | Weight |
+|---|---|---|
+| `text-heading-h1` | 36 / 48 | 700 |
+| `text-heading-h2` | 30 / 42 | 700 |
+| `text-heading-h3` | 24 / 36 | 700 |
+| `text-heading-h4` | 20 / 28 | 700 |
+| `text-heading-h5` | 18 / 26 | 700 |
+| `text-heading-h6` | 16 / 24 | 700 |
+| `text-copy-body-regular` | 16 / 24 | 400 |
+| `text-copy-body-strong` | 16 / 24 | 500 |
+| `text-copy-body-sm-regular` | 14 / 20 | 400 |
+| `text-copy-body-sm-strong` | 14 / 20 | 500 |
+| `text-copy-caption` | 12 / 16 | 400 |
+| `text-copy-label` | 12 / 16 | 500 |
 
-⚠️ Note the scale tokens describe *design intent*; the actual rendered H1 is 68px via responsive utility classes, not the 36/48 token. Both are true — the tokens exist, and the hero overrides them.
+⚠️ **Tokens are design intent, not the hero reality.** The rendered H1 is **68px** via responsive utilities, not the 36/48 token. Both statements are true: the tokens exist, and the hero overrides them.
+
+### 5.6 Font adoption procedure — for when files arrive
+
+1. Place licensed `.woff2` files in the repository (e.g. `src/fonts/`).
+2. Switch `layout.tsx` to `next/font/local` with `variable: "--font-mona-sans"` / `"--font-asen-pro"`.
+3. Repoint `--font-sans` to `var(--font-mona-sans)`.
+4. Set `display: "swap"` and verify the fallback metrics still match.
+5. Re-run browser verification and update §5.1 from 🔴 to ✅.
+6. Only then may any documentation describe the fonts as implemented.
 
 ---
+---
 
-## 10. MEDIA AND ASSETS
+# PART II — DESIGN SYSTEM
 
-### 10.1 Inventory — `public/landing/`
+## 6. SPACING SYSTEM
 
-| Type | Count |
-|---|---|
-| `.jpg` | 53 |
-| `.mp4` | 9 |
-| `.png` | 13 |
-| `.svg` | 10 |
-| **Total** | **85** |
+**A custom named scale — it does not follow Tailwind's numeric spacing.**
 
-Directories: `hero-videos/`, `campaigns/`, `anti-fraud/`, `anti-fraud/trust/`, plus loose files at `public/landing/`.
-
-### 10.2 Core brand assets — hashes verified
-
-| Asset | Dimensions | Bytes | SHA-256 |
+| Token | Value | Token | Value |
 |---|---|---|---|
-| `tesract-logo.png` | 635 × 635 | 398,243 | `9a39dca6dbbd5b94b8877f640a523863508add1213cdf8f53aff30bc43b14d85` |
-| `tesract-icon-square.png` | 2048 × 2048 | 2,792,105 | `3fb9d227be5d1febdfbfa987714fc365f9c25b8a1f0dc3aaa3cf8061b1a5f1db` |
-| `tesract-wordmark.svg` | 700 × 231 viewBox | 325 | `18d60b96aca6b4b308ddc938507af73169b9e9a2b36f0dd14df63a4eea7b4b66` |
-| `stat-badge.svg` | 24 × 24 | 210 | `bb6be699bb9e179ffaef336cdf657449b6b87a8ae97ed3e71ddc812770ca7ce5` |
-| `og-tesract.png` | **1200 × 630** | 116,387 | — |
+| `xxs` | 1px | `lg` | **16px** |
+| `xs` | 2px | `xl` | **20px** |
+| `s` | 4px | `2xl` | 24px |
+| `sm` | 6px | `3xl` | 32px |
+| **`md`** | **8px** | `4xl` | 40px |
+| `mml` | 10px | `5xl` | 48px |
+| `ml` | 12px | `6xl` | 56px |
+| | | `7xl` | 64px |
 
-**Logo rules in force:** never redraw, recolour, distort or substitute; always 1:1. `tesract-icon-square.png` has a baked 20% corner radius; `tesract-logo.png` keeps square corners so CSS can supply the radius. `tesract-wordmark.svg` is **not referenced by any component** — the live wordmark is HTML text.
+⚠️ **These shadow Tailwind's numeric scale and will silently mislead.** `gap-md` = **8px** (not 16px). `gap-lg` = **16px** (not 24px). `px-xl` = **20px**. Anyone extending this project **must** recreate the named scale exactly or spacing will drift.
 
-**Measured placements:** nav 38×38 radius 8px · hero hub 92×92 radius 18px desktop / 58×58 radius 13px mobile · footer 64×64 radius 16px (80×80 / 20px at `md`).
+### Section rhythm
 
-### 10.3 Images — live audit
+```
+px-xl md:px-lg  →  horizontal padding 20px → 16px
+py-5xl md:py-7xl →  vertical padding   48px → 64px
+```
 
-- **117 `<img>` elements** on the page at every viewport
-- **0 broken** (`naturalWidth === 0` count: zero)
-- **0 missing `alt` attributes** — 110 have `alt=""` (correctly decorative, paired with `aria-hidden` on 255 elements), 7 carry meaningful alt text
-- All served unoptimised (`images.unoptimized = true`)
+Linked sections carry `scroll-mt-[96px]` to clear the fixed 72px nav bar plus breathing room.
 
-### 10.4 Video — live audit
+### Containers
 
-- **39 `<video>` elements**, all `loop` + `muted` + `playsInline` + `poster` set
-- **13–17 actively playing** at any moment (the rest are paused, off-screen, or not yet started)
-- All 9 source files are `.mp4`
-- ⚠️ Many are paused with `readyState: 0` when off-screen — deferred loading behaviour, not an error
-- ✅ No failed video requests observed in any run
-
----
-
-## 11. ANIMATION AND MOTION
-
-### 11.1 Keyframes defined — 13 in `globals.css`
-
-`marquee-scroll` · `ambient-breathe` · `float-gentle` · `modal-pop` · `modal-close` · `trust-progress` · `chart-draw` · `chart-clip-reveal` · `dash-bar-fill` · `chart-dot-pop` · `dash-row-enter` · `hero-enter` · `hub-ripple-wave`
-
-**Observed running in the live page:** `ambient-breathe`, `hero-enter`, `float-gentle`, `hub-ripple-wave`, `dash-row-enter`, `pulse`, plus 24–29 concurrent Web Animations API animations per viewport.
-
-### 11.2 Motion inventory
-
-| Motion | Behaviour |
+| Container | Max-width |
 |---|---|
-| Hero entrance | Staggered `hero-enter` with per-element `animationDelay` (280ms, 320ms…) |
-| Typewriter | 5-word cycle, delete at 42ms/char, type at 62ms/char, 2200ms hold |
-| Logo hub ripple | Continuous `hub-ripple-wave` 2.6s |
-| Floating reel cards | `float-gentle` 5.5s, offset per card |
-| Connector trails | `requestAnimationFrame`-driven Bezier dots, direct DOM mutation for 60fps |
-| Trust carousel | `trust-progress` bar, 7000ms, `onfinish` advances step |
-| Charts | `chart-draw` + `chart-clip-reveal` + `chart-dot-pop` on reveal |
-| Dashboard rows | `dash-row-enter` staggered |
-| Marquee | `marquee-scroll` 26s |
-| Modals | `modal-pop` 280ms in, `modal-close` out |
-| Scroll reveal | `ScrollReveal` wrapper, ~700ms |
-| Video | Continuous muted loop playback |
-
-**Primary easing:** `cubic-bezier(0.22, 1, 0.36, 1)`.
-
-### 11.3 `prefers-reduced-motion` — 🟡 Partial
-
-A global block at `globals.css:360` disables **15** animation/transition classes:
-
-```
-.animate-marquee, .animate-ambient-breathe, .animate-float-gentle,
-.animate-modal-pop, .animate-modal-close, .animate-trust-progress,
-.animate-chart-draw, .animate-chart-clip-reveal, .animate-chart-dot-pop,
-.animate-dash-row-enter, .animate-dash-bar-fill, .animate-hero-enter,
-.animate-hub-ripple, .dash-screen-active, .dash-screen-inactive
-```
-
-Plus JS-level guards: the typewriter returns early, the connector-trail rAF loop returns early, and the trust carousel forces `scaleX(1)` with no auto-advance.
-
-**Verified under `prefers-reduced-motion: reduce`:** animation count drops from 29 → **7**, typewriter does not cycle (H1 stays on “brand.”), hero renders statically.
-
-⚠️ **Residual issue:** 7 `animate-pulse` animations still run because `.animate-pulse` is **not** in the reduced-motion disable list (Tailwind's built-in utility). They are small status dots. Two are already guarded with `motion-safe:animate-pulse`, but others in `DashboardPreview.tsx` and `BookCallModal.tsx` are not.
-
-⚠️ **Residual issue:** under reduced motion, **15 of 39 videos still autoplay**. Video playback is not gated on the motion preference. This is arguably correct (video content vs. decorative motion) but worth recording.
+| Primary content | **1200px** |
+| Section text column | 780px |
+| Wide text column | 809px |
+| FAQ column | 960px |
+| Hero sub-copy | 580px |
+| Notice modal | 440px |
+| Booking modal | 1120 × 760px |
 
 ---
 
-## 12. ACCESSIBILITY
+## 7. RADIUS SYSTEM
 
-### 12.1 Verified signals
+Radius tokens **override Tailwind defaults** — verified in compiled CSS and `globals.css:48`.
+
+| Utility | Value | Tailwind default | Delta |
+|---|---|---|---|
+| `rounded-xs` | **8px** | 2px | +6 |
+| `rounded-sm` | **12px** | 4px | +8 |
+| `rounded-md` | **16px** | 6px | +10 |
+| `rounded-lg` | **20px** (`--radius-lg: 20px`) | 8px | +12 |
+| `rounded-xl` | 12px | 12px | — |
+| `rounded-2xl` | 16px | 16px | — |
+| `rounded-full` | 9999px | 9999px | — |
+
+⚠️ Note the non-monotonic scale: `sm` 12px is **smaller** than `xs` 8px? No — `xs`=8, `sm`=12, `md`=16, `lg`=20 is monotonic, but `xl`=12 and `2xl`=16 *step back down*. This is intentional (they match Tailwind) but visually surprising. **`rounded-lg` at 20px is larger than `rounded-xl` at 12px.**
+
+**Measured in the live DOM:** cards 16px · nav bar 16px · nav buttons 12px · hero buttons 16px · logo marks 8 / 13 / 18 / 20px.
+
+---
+
+## 8. BORDERS, SHADOWS AND EFFECTS
+
+| Element | Specification | Verified |
+|---|---|---|
+| **Nav bar** | `rgba(255,255,255,0.8)` + `backdrop-filter: blur(12px)` · border `1px #EAEAEB` · shadow `0 2px 15px rgba(7,9,13,0.12)` | ✅ |
+| **Card** | `#FFFFFF` · border `1px #EAEAEB` · shadow `0 4px 12px rgba(7,9,13,0.08)` | ✅ |
+| **Buttons (outline)** | border `1px #D2D5DB` → hover `#C9CDD4` | ✅ |
+| **Primary CTA** | shadow `0 8px 24px rgba(0,85,170,0.22)` → hover `0 12px 28px rgba(0,163,255,0.28)` | ✅ |
+| **Accent button** | shadow `0 1px 2px rgba(0,163,255,0.22)` → hover `0 4px 20px rgba(0,163,255,0.38)` | ✅ |
+| **Focus ring** | `2px solid #00A3FF` with `2px` offset | ✅ |
+| **Press feedback** | `active:scale-[0.98]` | ✅ |
+| **Hover lift** | `hover:-translate-y-0.5` | ✅ |
+| **Modal scrim** | `rgba(7,9,13,0.55)` + `backdrop-blur-sm` | ✅ |
+| **Inputs** | rest `#FAFAFB` on `#EAEAEB`; focus `#FFFFFF` on `#00A3FF` + `ring rgba(0,163,255,0.15)`; error `#B81D1F` | ✅ |
+| **Input height** | **50px**, radius 12px | ✅ |
+
+---
+
+## 9. COMPONENTS
+
+### 9.1 Navigation
+
+![Desktop navigation bar](docs-assets/site-desktop-hero.png)
+
+| Property | Value |
+|---|---|
+| Position | `fixed inset-x-0 top-0`, `z-index: 40` |
+| Surface | Floating pill: `max-width 1200px`, radius **16px**, `rgba(255,255,255,0.8)` + `blur(12px)`, border `#EAEAEB` |
+| Height | 72px |
+| Left | Logo lockup (38px mark + 10px gap + 20px wordmark) · **Industries** dropdown |
+| Right | **For creators** · divider · **Launch a campaign** (outline) · **Book a call** (`#00A3FF`) |
+| Mobile | Replaced by a hamburger → full-height panel |
+
+⚠️ **The `<nav>` element is a static wrapper.** The floating pill is a sibling `<div>`. Do not target `nav` for radius or blur.
+
+### 9.2 Buttons
+
+| Variant | Fill | Border | Radius | Type | Height |
+|---|---|---|---|---|---|
+| Primary | `#0055AA` → hover `#003E80` | none | 16px (hero) / 12px | 16px / 500 | 48 |
+| Accent | `#00A3FF` → hover `#008CE0` → active `#0055AA` | none | 12px | 14px / 500 | 36 |
+| Outline | `#FFFFFF` | `1px #D2D5DB` | 12–16px | 14–16px / 500 | 36–50 |
+
+All variants share `inline-flex`, `cursor-pointer`, `transition`, focus ring `2px #00A3FF`, `active:scale-[0.98]`.
+
+### 9.3 Cards
+
+`#FFFFFF` surface · `1px #EAEAEB` border · **16px** radius · **20px** padding · shadow `0 4px 12px rgba(7,9,13,0.08)`.
+
+### 9.4 Inputs
+
+Height **50px** · radius **12px** · rest `#FAFAFB` on `#EAEAEB` · focus `#FFFFFF` on `#00A3FF` + `ring rgba(0,163,255,0.15)` · error `#B81D1F` · labels `sr-only` with `aria-invalid` on failure. **Verified:** submitting the empty booking form marks **5 fields** `aria-invalid` with messages.
+
+### 9.5 Sidebar
+
+🔴 **Does not exist** in the shipped website. No `<aside>`, no nav rail. The only sidebar-like surface is the *simulated* dashboard mockup inside the product preview — it is decorative imagery, not a real navigation element.
+
+---
+
+## 10. ICONOGRAPHY
+
+| Property | Value |
+|---|---|
+| Library | `lucide-react` **^0.511.0** |
+| Style | Outline / stroke |
+| Default stroke width | 1.5 |
+| Dominant size | **16px** |
+| Rendered on homepage | **84** lucide SVGs (of 133 total `<svg>`) |
+| Distinct icons in use | ~30 |
+| Icon well | `size-8 rounded-xs bg-interface-surface-raised text-text-brand` |
+| Decorative convention | `aria-hidden="true"` — **255** such elements |
+
+**Social marks** are custom components in `SocialIcons.tsx`: TikTok, Instagram, X, Discord — rendered at 16×16 with `aria-label` on the button.
+
+**Brand icon:** the only non-lucide brand glyph is the TESRACT mark itself, which is a raster PNG, not a vector icon.
+
+---
+
+## 11. IMAGE AND VIDEO TREATMENT
+
+### 11.1 Images
+
+| Property | Value |
+|---|---|
+| Count on homepage | **117** `<img>` elements |
+| Broken | ✅ **0** |
+| Missing `alt` attribute | ✅ **0** |
+| Decorative (`alt=""`) | **110** — correctly paired with `aria-hidden` |
+| With meaningful alt | 7 |
+| Optimisation | 🔴 **Disabled** — `images.unoptimized = true` |
+| Format | Predominantly `.jpg` (53 of 85 public assets) |
+| Treatment | Rounded corners via CSS; `object-cover` for stills inside phone frames |
+
+**Rationale for unoptimised images:** the app is a fully static export with no server runtime, so `next/image` optimisation would have no effect. Plain `<img>` is deliberate; the resulting 20 ESLint warnings are architectural, not defects.
+
+### 11.2 Video
+
+| Property | Value |
+|---|---|
+| Count | **39** `<video>` elements |
+| Source files | 9 `.mp4` |
+| Concurrently playing | 13–17 on desktop, 15 tablet, 17 mobile |
+| Attributes | `loop` ✅ · `muted` ✅ · `playsInline` ✅ · `poster` ✅ on every element |
+| Failed requests | ✅ **0** |
+
+**Treatment:** vertical 9:16 reels presented as floating cards inside phone-shaped frames with rounded corners and drop shadows, reinforcing the short-form clipping context. Videos autoplay muted on loop as ambient motion.
+
+⚠️ Videos continue to play under `prefers-reduced-motion: reduce`. This is arguably correct — video is content, not decorative motion — but it is a deliberate omission worth recording rather than a bug.
+
+---
+
+## 12. ANIMATION AND MOTION
+
+### 12.1 Keyframes — 13 defined in `globals.css`
+
+| Keyframe | Duration | Purpose |
+|---|---|---|
+| `hero-enter` | 620ms | Staggered entrance of hero elements |
+| `modal-pop` | 280ms | Modal open |
+| `modal-close` | — | Modal close |
+| `float-gentle` | 5.5s | Floating reel cards |
+| `ambient-breathe` | 9s | Ambient background pulse |
+| `marquee-scroll` | 26s | Horizontal marquee |
+| `hub-ripple-wave` | 2.6s | Ripple from the hero hub |
+| `trust-progress` | 7s | Anti-fraud carousel progress bar |
+| `chart-draw` | — | Line chart stroke reveal |
+| `chart-clip-reveal` | — | Area fill clip reveal |
+| `chart-dot-pop` | — | Data point appearance |
+| `dash-bar-fill` | — | Dashboard bar growth |
+| `dash-row-enter` | — | Dashboard row stagger |
+
+**Primary easing:** `cubic-bezier(0.22, 1, 0.36, 1)` — a decisive decelerate.
+
+**Observed running live:** 24–29 concurrent animations per viewport.
+
+### 12.2 Motion principles — derived from the implementation
+
+1. **Entrance is staggered, never simultaneous.** Hero elements use incremental `animationDelay` (280ms, 320ms …).
+2. **Ambient motion is slow and low-amplitude.** 5.5–9s cycles; nothing jitters.
+3. **Performance is engineered, not incidental.** The connector-trail animation mutates DOM directly inside `requestAnimationFrame` to avoid React re-renders at 60fps.
+4. **Interaction feedback is rapid and subtle.** 150–200ms transitions, `scale-[0.98]` on press, `-translate-y-0.5` on hover.
+5. **Reduced motion is respected by default.** A global block disables 15 animation classes.
+
+### 12.3 `prefers-reduced-motion` — 🟡 largely honoured
+
+Disabling block at `globals.css:360` covers: `animate-marquee`, `animate-ambient-breathe`, `animate-float-gentle`, `animate-modal-pop`, `animate-modal-close`, `animate-trust-progress`, `animate-chart-draw`, `animate-chart-clip-reveal`, `animate-chart-dot-pop`, `animate-dash-row-enter`, `animate-dash-bar-fill`, `animate-hero-enter`, `animate-hub-ripple`, `dash-screen-active`, `dash-screen-inactive`.
+
+**Verified under reduced motion:** animation count drops **29 → 7**, the typewriter stops cycling, the carousel stops auto-advancing, charts render in final state.
+
+⚠️ **Residual:** 7 `animate-pulse` dots still animate (`.animate-pulse` is not in the disable list). Two are guarded with `motion-safe:`, the remainder in `DashboardPreview.tsx` and `BookCallModal.tsx` are not.
+
+---
+
+## 13. BRAND VOICE AND CONTENT TONE
+
+> Derived entirely from the copy already shipped on the site. This is **observation**, not invention.
+
+### 13.1 Voice characteristics
+
+| Trait | Evidence from the live copy |
+|---|---|
+| **Direct and declarative** | “Every view is checked. Only real ones get paid.” — short sentences, full stops, no hedging |
+| **Outcome-first** | Headline leads with the benefit: “Thousands of creators, posting your music.” |
+| **Concrete over abstract** | Specific numbers everywhere: `165B+ views`, `21.6M`, `42 checked, 41 of 42 posts clean` |
+| **Anti-fraud centred** | The product's core differentiator is verification, expressed as “Only pay for verified views” |
+| **Confident, not boastful** | No superlatives like “world's best”; claims are numeric and checkable |
+| **Plain English** | “How do you prevent bots and fake views?” — questions phrased as a customer would ask |
+
+### 13.2 Structural conventions
+
+- **Headlines** are sentence-case or title-case, end in a full stop when they are two-sentence statements (“Every view is checked. Only real ones get paid.”)
+- **H2s** pose or answer a question: “How it works”, “What creators are saying”, “Questions before you launch?”
+- **Body copy** runs 1–2 sentences; 14–16px; `#4D5562` or `#0E0E11`
+- **Numbers** always carry units and use `+` for scale claims (`165B+`, `460K+`)
+- **Eyebrow labels** are uppercase and tracked: `RECENT POSTS`, `REAL VIEWS`, `TRACK RECORD`
+
+### 13.3 Honesty conventions — an important brand behaviour
+
+The site is unusually careful about not passing mockups off as real results, and this is a brand asset worth preserving:
+
+- The booking modal states plainly: **“Demo Preview · Calendar Coming Soon”** — *“No real appointment was scheduled and no data was sent to a server.”*
+- The dashboard mockup carries a **`Demo preview mode`** sidebar label
+- The reviews section is prefixed **“Reference creator feedback showcase from across the network.”**
+- Out-of-scope links open a modal saying the destination is outside Phase 1/Phase 2 scope rather than pretending to navigate
+
+✅ **Rule to preserve:** never present illustrative figures as real TESRACT results. All dashboard, carousel and hero-card numbers are demonstration content.
+
+⚠️ **Gap worth noting:** the hero reel cards display `870K views`, `$450 earned`, `1.2M views` **without a visible demo label**. They are driven by an internal `demoMetric` prop, so the intent is honest, but a visitor sees unqualified figures. This is the one place the honesty convention is not surfaced to the viewer.
+
+### 13.4 Terminology
+
+| Term | Usage |
+|---|---|
+| **Clipping** / **clips** | The core product unit — short-form video edits of brand content |
+| **Creators** | The supply side (never “clippers” in user-facing UI) |
+| **Brands** | The demand side |
+| **Verified views** | The billing unit — the central concept |
+| **Track record** | A creator's history of clean posts |
+| **Campaign** | A budget + brief + rate per verified view |
+
+---
+
+## 14. BRAND USAGE — CORRECT AND INCORRECT
+
+### ✅ Correct
+
+| Practice | Reason |
+|---|---|
+| Write `TESRACT` in all caps, always | The brand is a 7-letter all-caps mark |
+| Preserve the logo exactly as supplied | Rule 1 — no redraw, recolour, distort |
+| Apply a CSS radius to `tesract-logo.png` | The 635² asset has hard square corners |
+| Use the baked-radius 2048² asset at small sizes | Pre-rounded silhouette reads correctly |
+| Use the live HTML wordmark | Crisp, selectable, accessible |
+| Keep icon at 1:1 | Both assets are square |
+| Pair the icon with `alt=""` + `aria-hidden` when decorative | Accessibility |
+| Use `#967141` for below-threshold, `#10B981` for healthy | Preserves the semantic distinction |
+| Label mockups as demos | Honesty convention (§13.3) |
+
+### ❌ Incorrect
+
+| Practice | Why it is wrong |
+|---|---|
+| Writing `TESSARACT`, `Tesract` or `tesract` in UI | Wrong brand spelling |
+| Recolouring the logo to match `#00A3FF` | Violates approved rule 1; the artwork has its own gradient |
+| Cropping the logo to a non-square ratio | Breaks 1:1 |
+| Showing `tesract-logo.png` with square corners | Reads as a rectangle, not a badge |
+| Using `tesract-wordmark.svg` as a production wordmark | Depends on a locally-installed font; fill is hard-coded black |
+| Introducing orange / coral / pink / peach / magenta / gold | Prohibited colour families |
+| Using `#F59E0B` for warnings | Was prohibited; replaced by `#967141` |
+| Presenting dashboard or hero numbers as real results | Violates the honesty convention |
+| Reintroducing a Music page | Rejected and rolled back — needs a new decision |
+| Claiming Mona Sans or Asen Pro are implemented | They are absent (§5.2) |
+
+---
+---
+
+# PART III — PROJECT
+
+## 15. EXECUTIVE SUMMARY
+
+TESRACT is a **clipping-campaign platform**. The thesis, stated on the page: brands launch campaigns, thousands of creators post clips, every view is verified, and the brand **only pays for verified views**.
+
+What exists today is a **single-page public marketing site** with a working contact/booking modal and interactive product mockups. It is a **presentation layer only** — there is no backend, no authentication, no database, no payment processing, and no campaign-creation flow. Every product visual is a **simulated mockup**.
+
+**Labelling of mockups is partial and should not be overstated.** The dashboard carries a `Demo preview mode` sidebar label; the booking modal carries an unambiguous “Demo Preview · Calendar Coming Soon” banner; the reviews section is prefixed “Reference creator feedback showcase…”. The **hero reel cards do not** visibly carry a demo label — their metrics exist only as internal `demoMetric` props.
+
+| Dimension | State |
+|---|---|
+| Pages | **1** — `/`, plus a generated `/_not-found` |
+| Backend / API | 🔴 **None** — fully static export |
+| Authentication | 🔴 **None** |
+| Data persistence | 🔴 **None** — browser `sessionStorage` for one modal draft |
+| Form submission | 🔴 **None** — the booking modal is an explicit demo |
+| Real navigation | 🔴 **None** — one anchor (`#top`); everything else opens a modal |
+| Responsive | ✅ Verified at 1440 / 768 / 390, no overflow |
+| Console errors | ✅ **0** across all viewports |
+| Broken images / failed requests | ✅ 0 of 117 · 0 failed |
+| Motion | ✅ 13 keyframes; reduced motion largely honoured |
+| Brand fonts | 🟡 Geist in use; Mona Sans and Asen Pro **absent** |
+
+**One-line summary:** a polished, fully responsive static marketing page whose every call-to-action resolves to a modal — because the product it advertises does not yet exist.
+
+---
+
+## 16. REPOSITORY STRUCTURE
+
+```
+tesseract1/                              ← Git repository root
+├── TESRACT_PROJECT_MASTER.md            ← this document (the only project MD)
+├── docs-assets/                         ← screenshots embedded in this document
+│   ├── site-desktop-hero.png
+│   ├── site-section-*.png  (6)
+│   ├── site-footer.png
+│   ├── site-booking-modal.png
+│   ├── site-mobile-hero.png
+│   └── site-mobile-menu.png
+└── tesseract-main/                       ← monorepo container
+    ├── AGENTS.md                         ← Next.js-generated agent rules (NOT documentation; retained)
+    ├── .github/workflows/
+    │   └── ci-public-view.yml            ← CI definition — ⚠️ never triggers (§24)
+    ├── .gitignore
+    ├── PHASE-01/                         ← THE APPLICATION (only code in the repo)
+    │   ├── src/
+    │   │   ├── app/
+    │   │   │   ├── layout.tsx            ← root layout, fonts, metadata
+    │   │   │   ├── page.tsx              ← the entire homepage
+    │   │   │   ├── globals.css           ← tokens + keyframes (386 lines)
+    │   │   │   ├── favicon.ico    (16/32/48/64)
+    │   │   │   ├── icon.png       (512²)
+    │   │   │   └── apple-icon.png (180²)
+    │   │   └── components/landing/       ← 15 components
+    │   ├── public/landing/               ← 85 assets (53 jpg, 9 mp4, 13 png, 10 svg)
+    │   ├── .env.example
+    │   ├── next.config.ts
+    │   ├── tsconfig.json
+    │   ├── eslint.config.mjs
+    │   └── package.json
+    ├── PHASE-02/                         ← empty; not started
+    └── TESSERACT/
+        ├── local-fonts/                  ← Geist / Geist Mono / DM Mono + mock harness
+        └── preview-screenshots/          ← gitignored QA captures
+```
+
+**Phase governance.** Numbered phases with a lock policy. PHASE-01 (this site) is released and frozen (tag `public-website-v1-locked`). PHASE-02 onward — Brand Dashboard, Creator Dashboard, Auth, Campaigns API, Verification, Payments, Admin, Integrations — are **not started** and contain no code.
+
+---
+
+## 17. TECHNOLOGY STACK
+
+| Layer | Technology | Version | Notes |
+|---|---|---|---|
+| Framework | Next.js | 16.x (`^16.0.0` → 16.5.0) | App Router |
+| UI | React | `^19.1.0` | Server + client components |
+| Styling | Tailwind CSS | `^4.1.0` | v4 CSS-first `@theme` |
+| Icons | lucide-react | `^0.511.0` | 84 SVGs on the homepage |
+| Language | TypeScript | `^5.8.0` | `strict: true` |
+| Lint | ESLint 9 + eslint-config-next | `^9.39.5` / `^16.5.0` | Flat config |
+| Fonts | `next/font/google` | — | Geist, Geist Mono, DM Mono |
+
+**Configuration:**
+
+- `next.config.ts` → `images.unoptimized = true` (all images raw)
+- `tsconfig.json` → `@/*` → `./src/*`; excludes `node_modules`, `TESSERACT`
+- Fully static: every route prerenders; no API routes, no middleware, no server logic
+
+---
+
+## 18. ROUTES AND PAGE STRUCTURE
+
+| Route | Status | Notes |
+|---|---|---|
+| `/` | ✅ **200** | The entire website — 300,722 B of HTML |
+| `/_not-found` | ✅ **404** | Auto-generated |
+| `/icon.png` | ✅ **200** | Generated static route |
+| `/apple-icon.png` | ✅ **200** | Generated static route |
+| `/favicon.ico` | ✅ **200** | Static asset |
+| `/music` | ✅ **404** | **Not built** — rejected and rolled back |
+| `/discover` | ✅ **404** | **Not built** — referenced as Phase 2 |
+| anything else | ✅ **404** | No catch-all |
+
+**There is exactly one page.** Privacy Policy, Careers, Blog, Help Centre, Creator Terms and Discover are **not routes** — those words are buttons that open scope-notice modals (§20).
+
+### Page anatomy — 6 sections + footer
+
+| # | Section | Height (1440) | Heading |
+|---|---|---|---|
+| 1 | Hero (`id="top"`) | 888px | `<h1>` “Thousands of creators, posting your **[word]**.” |
+| 2 | How it works | 735px | “How it works” |
+| 3 | Anti-fraud / trust | **1658px** | “Every view is checked. Only real ones get paid.” |
+| 4 | Dashboard preview | 1131px | “Launch and manage your campaigns” |
+| 5 | Reviews | 583px | “What creators are saying” |
+| 6 | FAQ | 1168px | “Questions before you launch?” |
+| — | Footer | — | Logo + 4 columns + social + copyright |
+
+**Page totals:** desktop 7,044px · tablet 7,216px · mobile 8,534px.
+
+---
+
+## 19. COMPONENTS AND RESPONSIBILITIES
+
+15 components in `src/components/landing/`.
+
+| Component | Responsibility | Verified |
+|---|---|---|
+| `LandingNav.tsx` | Floating nav, industries dropdown, mobile menu, logo lockup | ✅ menu + dropdown work; ⚠️ one inert button |
+| `HeroSection.tsx` | `<h1>`, typewriter, CTAs, reel-card network, connector trails | ✅ typewriter cycles 5 words |
+| `HowItWorksSection.tsx` | 3 cards with live mockups (editable rate/budget inputs) | ✅ inputs accept typing |
+| `AntiFraudSection.tsx` | Submitted → Checked → Decided pipeline | ✅ animated |
+| `AntiFraudTrustSection.tsx` | Trust carousel (3 steps), track-record panels, score bars | 🟡 carousel step/panel mismatch |
+| `DashboardPreview.tsx` | Simulated product dashboard with tabbed views | ✅ tabs switch |
+| `ReviewsSection.tsx` | 4 review cards + expand toggle | 🟡 toggle reveals nothing |
+| `FaqSection.tsx` | Brands/Creators tabs + 10-question accordion | ✅ |
+| `Footer.tsx` | Brand lockup, 4 link columns, social, copyright | ✅ |
+| `LandingModals.tsx` | Modal orchestrator: `contact` \| `notice` | ✅ |
+| `BookCallModal.tsx` | 2-step booking form, validation, `sessionStorage` draft | ✅ |
+| `TesractLogo.tsx` | `TesractIcon` + `TesractWordmark` | ✅ |
+| `MotionPrimitives.tsx` | `ScrollReveal`, `AnimatedCounter`, reduced-motion hook | ✅ |
+| `SocialIcons.tsx` | TikTok / Instagram / X / Discord marks | ✅ |
+| `globals.css` | 386 lines of tokens, keyframes, reduced-motion block | ✅ |
+
+### Modal type system
+
+```ts
+type ActiveModalType =
+  | null
+  | { type: "contact"; initialTab?: "form" | "call" }
+  | { type: "notice"; title: string; message: string; badge?: string };
+```
+
+Two surfaces only: a **contact** modal (the booking form) and a **notice** modal (scope/coming-soon explanations).
+
+---
+
+## 20. INTERACTION MATRIX
+
+| Feature | Trigger | Verified behaviour | Status |
+|---|---|---|---|
+| Booking modal | `Book a call` (nav, mobile, footer Support) | Opens dialog, locks scroll | ✅ |
+| └ Step 1 fields | — | `fullName`, `email`, `phone`, `company`, `website` + country (`IN +91` default) | ✅ |
+| └ Empty validation | Submit empty | **5** fields `aria-invalid` with messages | ✅ |
+| └ Step 2 | Valid submit | Preserved details, `+91 5551234567` normalised, 4 demo slots, `Back` / `Close Demo Preview` | ✅ |
+| └ Honest label | Step 2 | “Demo Preview · Calendar Coming Soon … no data was sent to a server” | ✅ |
+| └ Draft persistence | Close & reopen | `sessionStorage` key `tesseract_book_call_draft_v1` | ✅ |
+| └ Dismissal | Esc / backdrop / X | All close; scroll restored | ✅ |
+| Contact form | `Contact us` (hero, footer) | Same modal, **form** tab | ✅ |
+| Coming Soon notice | Hero `Launch a campaign` | Badge “Coming Soon” | ✅ |
+| Industries dropdown | `Industries` | 300px menu, 5 items, `aria-expanded="true"` | ✅ |
+| Industry select | Any item | `TESRACT for {label}` notice | ✅ |
+| /discover notice | `For creators`, footer `Browse campaigns` | Badge “Phase 2 Route (/discover)” | ✅ |
+| Scope notice | Any footer column link | Badge “Public View Scope” | ✅ |
+| Mobile menu | Hamburger ≤767px | Full panel, `aria-expanded="true"`, scroll locked | ✅ |
+| FAQ accordion | Any question | `aria-expanded` toggles | ✅ |
+| FAQ tabs | Brands / Creators | Switches question set | ✅ |
+| Dashboard tabs | Launch/Track/Verify, Dashboard/Campaigns/Analytics | View switches, selected state updates | ✅ |
+| Anti-fraud carousel | Prev/Next, auto-advance | 7s timer, arrows work | 🟡 |
+| Reviews toggle | `See more reviews` | Label → `Show less` | 🟡 no new content |
+| Budget/rate inputs | Typing | Editable | ✅ |
+| Video | 39 elements | Autoplay muted loop, 13–17 concurrent | ✅ |
+| **Nav `Launch a campaign`** | Nav bar, mobile menu | ⚠️ **Nothing happens — no handler** | ⚠️ **Defect** |
+
+### ⚠️ Defect: nav “Launch a campaign” is inert
+
+`LandingNav.tsx:203–208` (desktop) and `:326–332` (mobile) have **no `onClick`**. The adjacent `Book a call` wires `handleBookCall`; this button wires nothing. Clicking produces no modal, no navigation, no scroll, no state change — while the **identically labelled hero button works** (opens the Coming Soon notice).
+
+**This is the clearest functional defect in the site:** a primary conversion button is dead and visually indistinguishable from the working one. Fix: wire it to the same “Coming Soon” notice handler.
+
+### ⚠️ Only one real link exists
+
+Exactly **one `href` in the entire document**: `#top` (used twice, on the desktop and mobile logo). Every other navigational element is a `<button>` with no `href`.
+
+This is a **deliberate Phase-1 scope decision** — the notice modals state it explicitly — and it is better than shipping `href="#"` dead links. But it means:
+
+- **There is no crawlable internal link graph.** SEO value must come from the single page.
+- A reader seeking a Privacy Policy gets a modal saying it is out of scope.
+- Screen-reader users expecting navigation get dialogs.
+
+---
+
+## 21. RESPONSIVE BEHAVIOUR
+
+![Mobile layout at 390px](docs-assets/site-mobile-hero.png)
+
+*Caption: mobile hero at 390×844 — stacked headline at 39.78px, full-width CTAs, and a reduced 4-card reel network.*
+
+| Metric | Desktop 1440×900 | Tablet 768×1024 | Mobile 390×844 |
+|---|---|---|---|
+| HTTP / bytes | 200 / 300,722 | 200 | 200 |
+| Document height | 7,044 px | 7,216 px | 8,534 px |
+| **Horizontal overflow** | ✅ **none** | ✅ **none** | ✅ **none** |
+| Console errors | ✅ 0 | ✅ 0 | ✅ 0 |
+| Failed requests | ✅ 0 | ✅ 0 | ✅ 0 |
+| Images / broken | 117 / **0** | 117 / **0** | 117 / **0** |
+| Videos playing | 13–17 | 15 | 17 |
+| Sections | 6 | 6 | 6 |
+| `<h1>` | 68px | 58px | 39.78px |
+| `<h2>` | 48px | 48px | 32px |
+| Nav pattern | Floating bar | Floating bar | Hamburger panel |
+| Hero reel cards | 8 | 8 | 4 |
+| Lucide SVGs | 84 | 84 | 84 |
+
+**Breakpoints** — Tailwind defaults, no overrides: `sm` 640 · **`md` 768 (primary pivot)** · `lg` 1024 · `xl` 1280 · `2xl` 1536.
+
+**Usage distribution:** `md:` 136 · `lg:` 25 · `sm:` 10 · `xl:` 1 · `2xl:` 0 — the design is overwhelmingly driven by the `md` pivot.
+
+### Note on full-page screenshots
+
+`fullPage: true` captures of this site show **large blank regions**. This is a **capture artefact, not a bug** — scroll-reveal animations leave off-screen content at `opacity: 0`, and a synthetic full-page capture does not trigger the scroll observer as real scrolling does. Verified working by scrolling to each section and screenshotting the viewport. **Do not judge whether content exists from a full-page capture.**
+
+---
+
+## 22. ACCESSIBILITY
 
 | Check | Result |
 |---|---|
 | `lang` attribute | ✅ `en` |
-| Landmark elements | ✅ 1 `<main>`, 1 `<footer>`, 4 `<header>`, 3 `<nav>` |
-| `<h1>` count | ✅ **exactly 1** — correct |
-| Heading order | ✅ H1 → H2 (×5) → H3 (×12), no skips |
-| Buttons without accessible name | ✅ **0** — every icon button has `aria-label` |
-| `aria-expanded` usage | ✅ 12 elements (FAQ, dropdown, mobile menu) |
-| `aria-hidden` usage | ✅ 255 elements |
-| Decorated images | ✅ `alt=""` on 110 decorative images |
-| Focus ring | ✅ `2px #00A3FF` with 2px offset on all interactive elements |
-| Modal semantics | ✅ `role="dialog"`, `aria-modal="true"`, `aria-labelledby` |
-| Keyboard dismissal | ✅ `Escape` closes modals |
-| Body scroll lock | ✅ `overflow: hidden` while a modal is open |
-| Form validation | ✅ `aria-invalid` set on 5 fields when invalid |
-| Reduced motion | 🟡 Largely honoured — see §11.3 |
+| Landmarks | ✅ 1 `<main>`, 1 `<footer>`, 4 `<header>`, 3 `<nav>` |
+| `<h1>` count | ✅ **exactly 1** |
+| Heading order | ✅ H1 → H2 ×5 → H3 ×12, no skips |
+| Buttons without accessible name | ✅ **0** |
+| `aria-expanded` | ✅ 12 elements |
+| `aria-hidden` | ✅ 255 elements |
+| Decorative images | ✅ `alt=""` on 110 |
+| Focus ring | ✅ `2px #00A3FF`, 2px offset |
+| Modal semantics | ✅ `role="dialog"`, `aria-modal`, `aria-labelledby` |
+| Keyboard dismissal | ✅ `Escape` |
+| Scroll lock | ✅ while modal open |
+| Form validation | ✅ `aria-invalid` on 5 fields |
+| Reduced motion | 🟡 15 classes disabled; 7 pulses + video remain |
 
-### 12.2 Observations / gaps
+### Gaps
 
-⚠️ **Multiple `<header>` and `<nav>` elements.** 4 headers and 3 navs exist — the nav bar, the mobile menu panel, and the footer's navigation column. Semantically valid but can be noisy for screen-reader landmark navigation. Consider `aria-label` on each landmark to disambiguate.
+⚠️ **Focus is not trapped in modals.** After opening, `document.activeElement` was observed as `H1`/`BODY` rather than the first field, and Tab was not confirmed to cycle within the dialog. **Focus trapping and initial focus placement should be added.**
 
-⚠️ **Focus is not trapped in the modal.** After opening, `document.activeElement` was observed as `H1` / `BODY` rather than the first field, and Tab was not confirmed to cycle within the dialog. **Focus trapping and initial focus placement should be verified and, if missing, added.**
+⚠️ **Multiple `<header>` and `<nav>` elements** are unlabelled, creating screen-reader landmark noise. Consider `aria-label` on each.
 
-⚠️ **No skip-to-content link.** 255 `aria-hidden` elements and a long scrollable page make this more valuable, not less.
-
-⚠️ **Footer/nav “links” are buttons.** This is functionally fine (they open modals) but a screen-reader user expecting navigation will instead get dialogs.
+⚠️ **No skip-to-content link**, despite a long scrollable page and 255 `aria-hidden` elements.
 
 ---
 
-## 13. METADATA, ICONS AND SOCIAL CARDS
+## 23. SEO AND SOCIAL METADATA
 
-### 13.1 Icons — ✅ fully implemented
-
-| Asset | Path | Size | Served |
-|---|---|---|---|
-| Favicon | `src/app/favicon.ico` | 16/32/48/64 multi-res | ✅ **200** · `image/x-icon` · 16,491 B |
-| App icon | `src/app/icon.png` | 512 × 512 | ✅ **200** · `image/png` · 263,046 B |
-| Apple touch | `src/app/apple-icon.png` | 180 × 180 | ✅ **200** · `image/png` · 39,380 B |
-
-Rendered `<head>` emits all three links:
+### Icons — ✅ complete
 
 ```html
 <link rel="icon" href="/favicon.ico?..." type="image/x-icon" sizes="16x16"/>
@@ -666,292 +1145,173 @@ Rendered `<head>` emits all three links:
 <link rel="apple-touch-icon" href="/apple-icon.png?..." type="image/png" sizes="180x180"/>
 ```
 
-All derived from the approved `tesract-icon-square.png` by Lanczos downscale only — no redraw, recolour or distortion. Visually verified in a real browser tab and address bar at 16/32/64/180px.
+All three URLs return **200**. Visuals in §2.5–2.7.
 
-### 13.2 Open Graph and Twitter — ✅ implemented
+### Open Graph + Twitter — ✅ complete
 
-**9 `og:` tags + 4 `twitter:` tags** in rendered HTML:
+**9 `og:` + 4 `twitter:` tags** verified in rendered HTML:
 
-```html
-<meta property="og:title" content="TESRACT | Clipping Campaign Platform"/>
-<meta property="og:description" content="Launch clipping, music and UGC campaigns. Track every post. Only pay for verified views. All in one place."/>
-<meta property="og:site_name" content="TESRACT"/>
-<meta property="og:image" content="http://localhost:3000/landing/og-tesract.png"/>
-<meta property="og:image:type" content="image/png"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="TESRACT — Clipping Campaign Platform"/>
-<meta property="og:type" content="website"/>
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="TESRACT | Clipping Campaign Platform"/>
-<meta name="twitter:description" content="Launch clipping, music and UGC campaigns. Track every post. Only pay for verified views. All in one place."/>
-<meta name="twitter:image" content="http://localhost:3000/landing/og-tesract.png"/>
-```
+| Tag | Value |
+|---|---|
+| `og:type` | `website` |
+| `og:title` | `TESRACT \| Clipping Campaign Platform` |
+| `og:description` | *“Launch clipping, music and UGC campaigns. Track every post. Only pay for verified views. All in one place.”* |
+| `og:site_name` | `TESRACT` |
+| `og:image` | `{metadataBase}/landing/og-tesract.png` |
+| `og:image:type` | `image/png` |
+| `og:image:width` / `:height` | `1200` / `630` |
+| `og:image:alt` | `TESRACT — Clipping Campaign Platform` |
+| `twitter:card` | `summary_large_image` |
+| `twitter:title` / `:description` / `:image` | mirrors OG |
 
-**OG image:** `/landing/og-tesract.png` — **exactly 1200 × 630**, RGB PNG, 116,387 B, served **200** with `image/png`. Composition: `#0E0E11`→`#07090D` gradient, `#00A3FF` top rule and glow, logo on a white plate at native proportions, tracked `TESRACT` wordmark, `CLIPPING CAMPAIGN PLATFORM` eyebrow, two sublines, and a three-stat row (`$10M+ paid to creators` · `165B+ views delivered` · `460K+ creators`). Approved palette only.
+Visual in §2.8.
 
-### 13.3 `metadataBase` — ✅ configured, 🟡 production pending
+### `metadataBase` — ✅ configured, 🟡 production pending
 
 ```ts
 const siteOrigin = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 metadataBase: new URL(siteOrigin),
 ```
 
-| Environment | Resolved origin |
+| Environment | Origin |
 |---|---|
-| Local / preview (default) | `http://localhost:3000` |
+| Local / preview | `http://localhost:3000` |
 | Production | 🔴 **PENDING** — no domain configured |
 
-⚠️ **Release blocker.** Social crawlers require **absolute** image URLs. Until `NEXT_PUBLIC_APP_URL` is set to the live domain, deployed pages will emit `og:image` pointing at `localhost` and link previews will show **no image**. This is a single environment variable — no code change required.
+⚠️ **Release blocker.** Social crawlers require **absolute** image URLs. Until `NEXT_PUBLIC_APP_URL` is set, deployed pages emit a localhost `og:image` and show **no social image**. One environment variable; no code change.
 
-The environment variable is already declared in `PHASE-01/.env.example`:
-```
-NEXT_PUBLIC_APP_URL=http://localhost:3000
-```
+### Missing SEO surface
 
-### 13.4 Page metadata
-
-| Field | Value |
-|---|---|
-| `<title>` | `TESRACT \| Clipping Campaign Platform` |
-| Description | “Launch clipping, music and UGC campaigns. Track every post. Only pay for verified views. All in one place.” |
-| `applicationName` | `TESRACT` |
-
-🔴 **Not present:** canonical URL link, `robots` directives, `sitemap.xml`, `robots.txt`, structured data (JSON-LD), `manifest.json` / PWA metadata.
+🔴 **Absent:** canonical URL, `robots` directives, `sitemap.xml`, `robots.txt`, JSON-LD structured data, PWA manifest.
 
 ---
 
-## 14. RESPONSIVE BEHAVIOUR
-
-Tested at three viewports in a real browser.
-
-| Metric | Desktop 1440×900 | Tablet 768×1024 | Mobile 390×844 |
-|---|---|---|---|
-| HTTP | 200 | 200 | 200 |
-| Document height | 7,044 px | 7,216 px | 8,534 px |
-| Document width | 1,440 px | 768 px | 390 px |
-| **Horizontal overflow** | ✅ **none** | ✅ **none** | ✅ **none** |
-| Console errors | ✅ 0 | ✅ 0 | ✅ 0 |
-| Failed requests | ✅ 0 | ✅ 0 | ✅ 0 |
-| Images / broken | 117 / **0** | 117 / **0** | 117 / **0** |
-| Videos playing | 13–17 | 15 | 17 |
-| Sections | 6 | 6 | 6 |
-| `<h1>` size | 68px | 58px | 39.78px |
-| `<h2>` size | 48px | 48px | 32px |
-| Nav pattern | Floating bar | Floating bar | Hamburger → full panel |
-| Hero reel cards | 8 in network | 8 in network | 4, reduced |
-| Lucide SVGs | 84 | 84 | 84 |
-
-**Breakpoints** — Tailwind defaults, no overrides: `sm` 640 · **`md` 768 (primary pivot)** · `lg` 1024 · `xl` 1280 · `2xl` 1536.
-
-**Usage distribution:** `md:` 136 · `lg:` 25 · `sm:` 10 · `xl:` 1 · `2xl:` 0. The design is overwhelmingly driven by the `md` pivot.
-
-**Containers:** primary content **1200px** · section text 780px · wide text 809px · FAQ 960px · hero sub-copy 580px · notice modal 440px · booking modal 1120 × 760px.
-
-✅ **All sections render correctly at all three viewports.** Verified visually section-by-section, not only by measurement.
-
-### Note on full-page screenshots
-
-`fullPage: true` screenshots of this site show **large blank regions**. This is a **capture artefact, not a bug** — scroll-reveal animations (`ScrollReveal`) leave off-screen content at `opacity: 0`, and a synthetic full-page capture does not trigger the scroll observer the way real scrolling does. Verified working by scrolling to each section and screenshotting the viewport: every section renders fully. **Do not use full-page captures to judge whether content exists.**
-
----
-
-## 15. BUILD, LINT AND QUALITY GATES
+## 24. BUILD AND QA RESULTS
 
 Re-run at commit `58e5f0f`.
 
 | Gate | Command | Result |
 |---|---|---|
 | TypeScript | `npx tsc --noEmit` | ✅ **PASS** (`exit 0`, 0 errors, `strict: true`) |
-| ESLint | `npm run lint` | ✅ **PASS** (`0 errors`, 20 warnings) |
-| Production build | `next build --webpack` | ✅ **PASS** — compiled, TS checked, 6/6 static pages generated |
-| Console errors (3 viewports) | live browser | ✅ **0** |
-| Failed network requests | live browser | ✅ **0** |
-| Broken images | live browser | ✅ **0 / 117** |
+| ESLint | `npm run lint` | ✅ **PASS** — 0 errors, 20 warnings |
+| Production build | `next build --webpack` | ✅ **PASS** — 6/6 static pages |
+| Console errors | 3 viewports | ✅ **0** |
+| Failed requests | 3 viewports | ✅ **0** |
+| Broken images | 3 viewports | ✅ **0 / 117** |
 
-**Build output routes:**
+**Build output:**
 
 ```
 ┌ ○ /
 ├ ○ /_not-found
 ├ ○ /apple-icon.png
 └ ○ /icon.png
-
-○  (Static)  prerendered as static content
 ```
 
-**The 20 ESLint warnings** are all `@next/next/no-img-element` — “Using `<img>` could result in slower LCP”. These are **expected and non-blocking**: `images.unoptimized = true` is set deliberately, so `next/image` would provide no optimisation benefit while adding complexity. The warnings are architectural, not defects.
+**The 20 ESLint warnings** are all `@next/next/no-img-element`. Expected and non-blocking: `images.unoptimized = true` is deliberate, so `next/image` would add complexity with no optimisation benefit.
 
-⚠️ **CI does not run.** `.github/workflows/ci-public-view.yml` declares:
-
-```yaml
-paths:
-  - "PHASE-01/**"
-working-directory: PHASE-01
-push:
-  branches:
-    - release/public-view-v1
-```
-
-The application actually lives at `tesseract-main/PHASE-01/**`. The `paths` filter and the `working-directory` both assume the workflow runs from inside `tesseract-main/`, but GitHub Actions evaluates from the repository root. And the push trigger targets `release/public-view-v1`, a branch that does not exist. **Consequence: CI has never triggered on this repository, and no automated gate has ever run.** All quality results above come from local manual execution. This workflow needs its path, working-directory and branch corrected before it can be trusted.
+⚠️ **CI never runs.** `.github/workflows/ci-public-view.yml` declares `paths: PHASE-01/**` and `working-directory: PHASE-01`, but the app lives at `tesseract-main/PHASE-01/**` and Actions evaluates from the repository root. It also triggers only on `release/public-view-v1`, a branch that does not exist. **No automated gate has ever run** — every result above is from local manual execution.
 
 ---
 
-## 16. GIT HISTORY AND RELEASE STATE
-
-### 16.1 Current state
+## 25. GIT HISTORY AND RELEASE STATE
 
 | Item | Value |
 |---|---|
 | Branch | `arena/b78b5e21-tesseract1` |
-| HEAD | `58e5f0f` — *feat(brand): complete TESRACT favicon and social metadata* |
-| Remote HEAD | `58e5f0f` — verified identical via `git ls-remote` |
-| `main` | `f18a936d88389f6a7de3e102c7f014423614c1e6` — untouched |
+| HEAD | `58e5f0f` |
 | Tags | `public-website-v1-locked` |
-| Working tree | clean |
-
-### 16.2 Commit history
+| `main` | `f18a936d88389f6a7de3e102c7f014423614c1e6` |
 
 | Commit | Message | Significance |
 |---|---|---|
-| `58e5f0f` | feat(brand): complete TESRACT favicon and social metadata | **Current HEAD.** 6 files: favicon/icon/apple-icon, OG image, metadata block, amber→bronze swap |
-| `29e3399` | docs: correct repository status in brand identity verification report | Doc accuracy fix (superseded — docs now removed) |
-| `291c506` | docs: remove outdated TESSARACT brand identity document | Deleted stale 1,445-line doc |
-| `a5b7196` | docs: add approved TESRACT brand identity and localhost verification report | Docs (superseded — removed) |
+| `58e5f0f` | feat(brand): complete TESRACT favicon and social metadata | Favicon, icons, OG image, metadata block, amber→bronze |
+| `29e3399` | docs: correct repository status in verification report | Superseded — docs removed |
+| `291c506` | docs: remove outdated TESSARACT brand identity document | Stale doc deleted |
+| `a5b7196` | docs: add approved TESRACT brand identity and report | Superseded — removed |
 | `d5b7752` | Add complete brand identity documentation | Baseline for brand work |
 | `acb57f3` | Release: TESSARACT Public Website v1 — Final Approved Version | **The site release** |
 | `38e3612` | Upload complete TESSARACT project | Initial import |
 
-### 16.3 Release governance
+**Governance:** `PLAN → IMPLEMENT → TEST → SECURITY REVIEW → QA REPORT → OWNER REVIEW → APPROVAL → VERSION TAG → LOCK`.
 
-The project follows a strict gate sequence: `PLAN → IMPLEMENT → TEST → SECURITY REVIEW → QA REPORT → OWNER REVIEW → APPROVAL → VERSION TAG → LOCK`.
+**PHASE-01 is released and locked.** Changes to `src/`, `public/` and build configs require explicit owner authorisation. Work happens on `arena/*` branches; merging to `main` is owner-only.
 
-**PHASE-01 is released and locked** (tag `public-website-v1-locked`). Changes to `src/`, `public/` and root build configs require explicit owner authorisation. Work is performed on `arena/*` branches and merged to `main` only by the owner.
-
-**A note on the music feature:** a Music page was previously built and subsequently **rejected and fully rolled back**. No trace remains — `/music` returns 404, no component references it, no assets are orphaned. Do not reintroduce it without a new explicit decision.
+**Music feature:** previously built, **rejected and fully rolled back**. No trace remains — `/music` returns 404, no component references it, no orphaned assets. Do not reintroduce without a new explicit decision.
 
 ---
 
-## 17. IMPLEMENTATION STATUS REGISTER
+## 26. IMPLEMENTATION STATUS REGISTER
 
 ### ✅ Implemented and verified
 
-| Feature | Evidence |
-|---|---|
-| Single-page marketing site | Renders at `/`, 200, 6 sections |
-| Brand spelling `TESRACT` | 16/16/15 occurrences; 0 `TESSARACT`, 0 `Tesract` |
-| Logo artwork + placement | Hashes unchanged; 4 placements measured |
-| Three brand blues | 53 / 39 / 4 rendered elements |
-| Light-theme palette | Canvas `rgb(246,246,247)`, text `rgb(14,14,17)` |
-| Type hierarchy | H1 68/58/39.78, H2 48/48/32 |
-| Geist typography | Only loaded family; verified by width-canary |
-| Favicon + app icons | 3 routes 200; 3 `<link>` tags; multi-res ICO |
-| OG + Twitter metadata | 9 + 4 tags; image 1200×630 exact |
-| `metadataBase` | Resolves from env with localhost fallback |
-| Booking modal | Full 2-step flow, validation, draft persistence, Escape/backdrop close |
-| Empty-form validation | 5 fields flagged with messages |
-| Industries dropdown | 5 items, `aria-expanded` correct |
-| Mobile menu | Opens, locks scroll, all controls present |
-| FAQ accordion | Expands/collapses, `aria-expanded` toggles |
-| FAQ audience toggle | Brands/Creators switch |
-| Dashboard preview tabs | Launch/Track/Verify + Dashboard/Campaigns/Analytics all switch |
-| Notice modals | Hero CTA, industries, /discover, all footer links |
-| Hero typewriter | 5-word cycle observed live |
-| Video playback | 39 elements, 13–17 concurrent, 0 failures |
-| 13 keyframe animations | Observed running live |
-| Responsive layout | 3 viewports, 0 overflow, 0 errors |
-| Accessibility baseline | 1 H1, 0 unlabelled buttons, `lang`, focus rings, dialog roles |
+Single-page site · `TESRACT` spelling (0 errors) · logo artwork + 5 placements · three brand blues (53/39/4 elements) · light palette · type hierarchy · Geist typography · favicon + 512 icon + 180 apple icon (3× 200) · OG + Twitter (9+4 tags) · 1200×630 OG image served · `metadataBase` with localhost fallback · booking modal full 2-step flow · empty-form validation (5 fields) · industries dropdown (5 items) · mobile menu · FAQ accordion (10 questions) · FAQ audience tabs · dashboard tabs (6) · notice modals (4 variants) · hero typewriter (5 words) · 39 videos playing · 13 keyframes · 3-viewport responsive with 0 overflow · accessibility baseline (1 H1, 0 unlabelled buttons, focus rings, dialog roles).
 
-### 🟡 Implemented but not fully verified / partially working
+### 🟡 Partial
 
-| Item | Limitation |
-|---|---|
-| Anti-fraud carousel | 3 steps but 2 rendered panels; opacity transitions hard to sample reliably |
-| Reviews “See more” | Label toggles; no additional reviews appear |
-| Reduced-motion coverage | 15 classes disabled; 7 `pulse` animations and video playback still run |
-| Dashboard filter chips | Presentational only; do not filter data |
-| Modal focus management | Not trapped; initial focus not on first field |
-| `metadataBase` | Works locally; production domain unset |
+Anti-fraud carousel (3 steps / 2 panels) · reviews “See more” (label only) · reduced-motion coverage (7 pulses + video) · dashboard filter chips (presentational) · modal focus management (not trapped) · `metadataBase` (works locally, prod unset).
 
 ### 🔴 Not implemented
 
-| Item | Status |
-|---|---|
-| **Mona Sans** | Absent — no file, no CSS, not loaded |
-| **Asen Pro** | Absent — paid font, no licence |
-| Backend / API routes | None. Fully static |
-| Authentication | None |
-| Database / persistence | None |
-| Payment processing | None |
-| Campaign creation | None — “Coming Soon” modal only |
-| Real booking / calendar | None — explicitly labelled demo |
-| `/discover` route | 404 — Phase 2 |
-| `/music` route | 404 — rejected and rolled back |
-| Legal pages (Privacy, Terms, Do Not Sell) | Do not exist — scope-notice modals instead |
-| Company pages (Careers, Blog, Support, Community) | Do not exist — scope-notice modals instead |
-| Real internal navigation | Only `#top`. All other “links” are buttons |
-| `robots.txt` / `sitemap.xml` | Absent |
-| Structured data (JSON-LD) | Absent |
-| Canonical URL tag | Absent |
-| PWA manifest | Absent |
-| CI pipeline actually running | Workflow exists but never triggers |
-| PHASE-02+ (dashboards, auth, payments, admin) | Not started — no code |
+**Mona Sans** · **Asen Pro** · backend/API · authentication · database · payments · campaign creation · real booking/calendar · `/discover` · `/music` · legal pages · company pages · real internal navigation · `robots.txt` · `sitemap.xml` · JSON-LD · canonical tag · PWA manifest · working CI · PHASE-02+ (no code).
 
-### ⚠️ Known issues
+### ⚠️ Known defects
 
-| # | Issue | Severity | Detail |
-|---|---|---|---|
-| 1 | **Nav “Launch a campaign” is inert** | **High** | No `onClick` in `LandingNav.tsx:203` and `:326`. Primary CTA does nothing |
-| 2 | **`NEXT_PUBLIC_APP_URL` unset** | **High (release blocker)** | Deployed `og:image` will point at localhost; no social preview |
-| 3 | **CI never triggers** | Medium | Wrong `paths`, wrong branch trigger, `working-directory` mismatch |
-| 4 | Carousel step/panel count mismatch | Medium | 3 `TRUST_STEPS`, 2 rendered panels |
-| 5 | Reviews “See more” reveals nothing | Medium | Toggle is a visual no-op |
-| 6 | Modal focus not trapped | Medium | Accessibility gap |
-| 7 | 7 `pulse` animations ignore reduced motion | Low | Two use `motion-safe:`; others do not |
-| 8 | No skip-to-content link | Low | Accessibility enhancement |
-| 9 | 4 `<header>` / 3 `<nav>` landmarks unlabelled | Low | Screen-reader noise |
-| 10 | Mona Sans / Asen Pro absent | Medium | Approved identity not delivered; Geist in use |
-| 11 | Footer/nav “links” are buttons | Low (by design) | Documented scope decision, but no crawlable link graph |
-| 12 | Full-page screenshots show blanks | Low (artefact) | Scroll-reveal + synthetic capture; not a real bug |
+| # | Issue | Severity |
+|---|---|---|
+| 1 | **Nav “Launch a campaign” inert** — no `onClick` | **High** |
+| 2 | **`NEXT_PUBLIC_APP_URL` unset** — no social image in prod | **High (release blocker)** |
+| 3 | **CI never triggers** — wrong paths/branch | Medium |
+| 4 | Carousel 3 steps vs 2 panels | Medium |
+| 5 | Reviews “See more” reveals nothing | Medium |
+| 6 | Modal focus not trapped | Medium |
+| 7 | 7 pulses ignore reduced motion | Low |
+| 8 | No skip-to-content link | Low |
+| 9 | 4 headers / 3 navs unlabelled | Low |
+| 10 | Mona Sans / Asen Pro absent | Medium |
+| 11 | Footer/nav “links” are buttons | Low (by design) |
+| 12 | Full-page screenshots show blanks | Low (artefact) |
+| 13 | Hero reel metrics lack visible demo label | Low |
 
 ---
 
-## 18. KNOWN ISSUES AND PENDING WORK
+## 27. KNOWN ISSUES AND PENDING WORK
 
-### Priority 1 — must fix before public launch
+### Priority 1 — before public launch
 
-1. **Wire the nav “Launch a campaign” button.** Add `onClick` opening the same “Coming Soon” notice the hero uses. Two lines of code; removes the site's most visible defect.
-2. **Set `NEXT_PUBLIC_APP_URL` to the live domain.** Without it, social sharing is broken in production. Single environment variable.
+1. **Wire the nav “Launch a campaign” button** to the Coming Soon notice. Two lines; removes the most visible defect.
+2. **Set `NEXT_PUBLIC_APP_URL`** to the live domain. Without it, social sharing is broken in production.
 
 ### Priority 2 — should fix
 
-3. **Reconcile the anti-fraud carousel.** Either add the missing third panel or reduce `TRUST_STEPS` to match the two rendered panels.
+3. **Reconcile the carousel** — add the missing third panel or reduce `TRUST_STEPS` to 2.
 4. **Make “See more reviews” reveal content**, or remove the button.
-5. **Add modal focus trapping** and move initial focus to the first field.
-6. **Repair CI**: correct `paths` to `tesseract-main/PHASE-01/**`, fix `working-directory` to `tesseract-main/PHASE-01`, and set a branch trigger that actually exists.
+5. **Add modal focus trapping** and initial focus placement.
+6. **Repair CI** — `paths: tesseract-main/PHASE-01/**`, correct `working-directory`, valid branch trigger.
+7. **Add a visible demo label to hero reel metrics**, or remove the figures.
 
 ### Priority 3 — brand completion, blocked externally
 
-7. **Mona Sans** — requires licensed `.woff2`, then switch `layout.tsx` to `next/font/local` with `--font-mona-sans` and repoint `--font-sans`. Open-source (OFL-1.1) and obtainable, but deliberately deferred because adopting it changes rendered typography, which is a design change requiring sign-off.
-8. **Asen Pro** — requires the owner's licensed files. Commercial font; not obtainable legitimately from inside this project.
+8. **Mona Sans** — needs licensed `.woff2`, then `next/font/local` + repoint `--font-sans`. OFL-1.1 and obtainable, but deferred because adopting it changes rendered typography (a design change needing sign-off).
+9. **Asen Pro** — needs the owner's licensed files. Commercial; not obtainable from inside this project.
 
 ### Priority 4 — enhancements
 
-9. Skip-to-content link; `aria-label` on each landmark; add `animate-pulse` to the reduced-motion disable list; consider gating video autoplay on motion preference.
-10. `robots.txt`, `sitemap.xml`, canonical URL, JSON-LD.
-11. Real content pages for legal and company links, replacing scope-notice modals.
+10. Skip link; `aria-label` on landmarks; add `animate-pulse` to the reduced-motion list; consider gating video autoplay.
+11. `robots.txt`, `sitemap.xml`, canonical, JSON-LD.
+12. Real pages for legal and company links.
 
-### Explicitly out of scope / rejected
+### Out of scope / rejected
 
-- **Music page** — built, rejected, fully rolled back. Must not be reintroduced without a new decision.
-- **Redesign of the homepage** — the public site is frozen. Changes require explicit owner authorisation.
-- **PHASE-02+** (Brand Dashboard, Creator Dashboard, Auth, Campaigns API, Verification, Payments, Admin, Integrations) — not started; each needs a new phase authorisation.
+- **Music page** — rejected, rolled back. Do not reintroduce.
+- **Homepage redesign** — the public site is frozen.
+- **PHASE-02+** — not started; each needs a new phase authorisation.
 
 ---
 
-## 19. RUNNING THE PROJECT
+## 28. DEVELOPMENT AND VERIFICATION COMMANDS
 
-All commands execute from `tesseract-main/PHASE-01/`.
+All commands run from `tesseract-main/PHASE-01/`.
 
 ```bash
 cd tesseract-main/PHASE-01
@@ -960,34 +1320,32 @@ npm ci                # install from lockfile
 npm run lint          # ESLint — expect 0 errors, 20 img warnings
 npx tsc --noEmit      # type check — expect exit 0
 npm run build         # production build
-npm run start         # serve the production build on :3000
+npm run start         # serve production build on :3000
 
-# development with hot reload
-npm run dev
+npm run dev           # development with hot reload
 ```
 
 **Local URL:** `http://localhost:3000`
 
 ### Environment
 
-Copy `.env.example` to `.env.local` when overriding defaults:
-
 | Variable | Default | Purpose |
 |---|---|---|
-| `NEXT_PUBLIC_APP_URL` | `http://localhost:3000` | Canonical origin for absolute metadata URLs. **Set to the live domain in production.** |
+| `NEXT_PUBLIC_APP_URL` | `http://localhost:3000` | Canonical origin for absolute metadata URLs. **Must be set to the live domain in production.** |
 
-The app requires **no runtime secrets** — it is entirely static and client-side.
+No runtime secrets required — the app is entirely static.
 
-### Verification checklist for any change
+### Change verification checklist
 
 1. `npx tsc --noEmit` → exit 0
 2. `npm run lint` → 0 errors (20 `img` warnings expected)
 3. `npm run build` → passes, 6/6 static pages
 4. Load `/` at **1440**, **768**, **390** → 0 console errors, 0 failed requests, 0 broken images, no horizontal overflow
 5. Confirm `TESRACT` spelling, zero `TESSARACT`
-6. Confirm the nav, hero CTAs, industries dropdown, mobile menu, FAQ accordion, dashboard tabs and booking modal all respond
-7. Check all three icon URLs return 200 and OG/Twitter tags are present in the HTML
-8. Verify `og:image` resolves to an absolute URL
+6. Exercise nav, hero CTAs, industries dropdown, mobile menu, FAQ accordion, dashboard tabs, booking modal
+7. Confirm 3 icon URLs → 200 and OG/Twitter tags present
+8. Confirm `og:image` resolves to an absolute URL
+9. Confirm logo hashes unchanged: `9a39dca6…`, `3fb9d227…`
 
 ---
 
@@ -995,18 +1353,18 @@ The app requires **no runtime secrets** — it is entirely static and client-sid
 
 | Area | Method |
 |---|---|
-| Rendering | Chromium (headless shell) at 1440×900, 768×1024, 390×844 |
-| Computed styles | `getComputedStyle` extraction per element category |
+| Rendering | Chromium headless shell at 1440×900, 768×1024, 390×844 |
+| Computed styles | `getComputedStyle` per element category |
 | Fonts | `document.fonts` enumeration + width-canary fallback test |
-| Network | Response interception with status, content-type and size |
+| Network | Response interception (status, content-type, size) |
 | Animation | Web Animations API `document.getAnimations()` |
 | Reduced motion | `emulateMediaFeatures([{name:"prefers-reduced-motion", value:"reduce"}])` |
-| Interaction | Scripted clicks with settle delays, plus fresh page per test to avoid state contamination |
-| Assets | `sha256sum`, PIL for dimensions, `curl` for served bytes |
-| Source | Direct file reads and targeted `grep` |
+| Interaction | Scripted clicks with settle delays; fresh page per test to avoid state contamination |
+| Assets | `sha256sum`, PIL for dimensions/geometry/colour sampling, `curl` for served bytes |
+| Source | Direct file reads + targeted `grep` |
 | Git | `rev-parse`, `ls-remote`, `log`, `status`, `show` |
 
-**Screenshots** captured to `tesseract-main/TESSERACT/preview-screenshots/` (gitignored) and `/tmp/master-shots/` (ephemeral).
+**Screenshot capture:** `/docs-assets/` (committed, referenced throughout), plus `tesseract-main/TESSERACT/preview-screenshots/` (gitignored QA archive).
 
 ---
 
